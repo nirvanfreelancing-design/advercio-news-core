@@ -7,9 +7,9 @@ The release workflow copies the section matching the tag (for example `## [1.0.0
 
 ## [Unreleased]
 
-## [1.0.0] - Unreleased
+## [1.0.0] - 2026-12-04
 
-First production version. Not yet tagged or released.
+First production version.
 
 ### Added
 - Plugin foundation: namespaced autoloader, module bootstrap, activation, deactivation and opt-in uninstall.

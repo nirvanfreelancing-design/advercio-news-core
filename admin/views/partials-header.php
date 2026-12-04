@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <header class="advercio-header">
 	<div class="advercio-header__brand">
-		<span class="advercio-header__logo" aria-hidden="true">Advercio</span>
+		<span class="advercio-header__logo" aria-hidden="true">AN</span>
 		<div>
 			<h1 class="advercio-header__title"><?php echo esc_html( $advercio_title ); ?></h1>
 			<?php if ( ! empty( $advercio_subtitle ) ) : ?>

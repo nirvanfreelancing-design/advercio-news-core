@@ -10,8 +10,14 @@ Unit tests (PHPUnit + Brain Monkey) check the plugin's logic in isolation. They 
 | PHPUnit on PHP 7.4–8.4, PHPStan, ZIP build | GitHub Actions (on first push) |
 | Activation, migrations, labels, all modules, shortcodes, blocks, REST permissions, view counting, deactivate/reactivate/upgrade/uninstall data safety (48 + 7 checks) | Throwaway **WordPress 7.1.5 on SQLite**, PHP 8.3 |
 | Admin screens load without PHP notices; forms, drag-and-drop, delete confirmations, block editor meta box save and block previews | Same site, headless Chromium |
+| Smoke test (48 checks) and full lifecycle; tables created as InnoDB/utf8mb4 with the designed keys; re-running the schema changes nothing; Hindi text stored correctly | **MariaDB 10.11** (strict SQL mode) with WordPress 7.1.5 / PHP 8.3, WordPress 6.2.6 / PHP 8.3 and **WordPress 6.2.6 / PHP 7.4.33**; **MySQL 8.0.46** (default modes incl. ONLY_FULL_GROUP_BY) with WordPress 7.1.5 / PHP 8.3 |
+| All admin screens, settings, breaking CRUD and drag-reorder, featured, labels, maintenance, block editor meta save, block previews, front end on desktop and mobile | MariaDB 10.11, WordPress 7.1.5 and 6.2.6, headless Chromium |
+| View tracking over real HTTP: dedupe, bot exclusion, 404 for non-articles, rate limit (60 counted, then 429), 100 truly concurrent visitors counted exactly once each in one daily row | MariaDB 10.11, PHP built-in server with 8 workers |
+| Performance at the documented size (400,000 daily rows): period rankings 1–8 ms, all-time 0.1 ms, dashboard sums about 4 ms, all on indexes; daily purge removed 29,000 rows in 181 ms | MariaDB 10.11 |
 
-**Not verified yet**: MySQL/MariaDB (production database engine), the real VSK Awadh theme, caching/security plugins, PHP 7.4 at runtime, older WordPress versions (6.2–7.0), multisite, a real update from GitHub Releases, and real visitor traffic.
+Observed limitation (documented in VIEW-TRACKING.md): without a persistent object cache, 20 simultaneous identical requests from one visitor counted 3 instead of 1. Browsers do not send such bursts because the script remembers counted views.
+
+**Not verified yet (needs the real staging site)**: the real VSK Awadh theme, its caching/security plugins and CDN/proxy, MySQL 5.7 (MariaDB 10.11 and MySQL 8.0 were tested), multisite, a real update from GitHub Releases, and real visitor traffic.
 
 ## 1. Install
 

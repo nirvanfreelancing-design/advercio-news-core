@@ -2,16 +2,16 @@
 /**
  * Breaking news tests.
  *
- * @package VSK\NewsCore\Tests
+ * @package Advercio\NewsCore\Tests
  */
 
-namespace VSK\NewsCore\Tests\Unit;
+namespace Advercio\NewsCore\Tests\Unit;
 
 use Brain\Monkey\Functions;
-use VSK\NewsCore\Breaking_News;
+use Advercio\NewsCore\Breaking_News;
 
 /**
- * @covers \VSK\NewsCore\Breaking_News
+ * @covers \Advercio\NewsCore\Breaking_News
  */
 class BreakingNewsTest extends TestCase {
 
@@ -36,13 +36,13 @@ class BreakingNewsTest extends TestCase {
 	public function test_sanitize_item_requires_headline() {
 		$result = Breaking_News::sanitize_item( array( 'headline' => '   ' ) );
 		$this->assertInstanceOf( \WP_Error::class, $result );
-		$this->assertSame( 'vsk_bn_headline', $result->get_error_code() );
+		$this->assertSame( 'advercio_bn_headline', $result->get_error_code() );
 	}
 
 	public function test_sanitize_item_rejects_non_http_urls() {
 		$result = Breaking_News::sanitize_item( array( 'headline' => 'X', 'url' => 'javascript:alert(1)' ) );
 		$this->assertInstanceOf( \WP_Error::class, $result );
-		$this->assertSame( 'vsk_bn_url', $result->get_error_code() );
+		$this->assertSame( 'advercio_bn_url', $result->get_error_code() );
 	}
 
 	public function test_sanitize_item_rejects_end_before_start() {
@@ -54,7 +54,7 @@ class BreakingNewsTest extends TestCase {
 			)
 		);
 		$this->assertInstanceOf( \WP_Error::class, $result );
-		$this->assertSame( 'vsk_bn_dates', $result->get_error_code() );
+		$this->assertSame( 'advercio_bn_dates', $result->get_error_code() );
 	}
 
 	public function test_sanitize_item_rejects_links_to_non_posts() {

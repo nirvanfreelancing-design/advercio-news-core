@@ -1,33 +1,33 @@
 <?php
 /**
- * Shared page header for VSK admin screens.
+ * Shared page header for Advercio admin screens.
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  *
- * @var string $vsk_title    Page title.
- * @var string $vsk_subtitle Optional subtitle.
- * @var array  $vsk_actions  Optional header actions: [ [ 'label' => '', 'url' => '', 'primary' => bool ] ].
+ * @var string $advercio_title    Page title.
+ * @var string $advercio_subtitle Optional subtitle.
+ * @var array  $advercio_actions  Optional header actions: [ [ 'label' => '', 'url' => '', 'primary' => bool ] ].
  */
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<header class="vsk-header">
-	<div class="vsk-header__brand">
-		<span class="vsk-header__logo" aria-hidden="true">VSK</span>
+<header class="advercio-header">
+	<div class="advercio-header__brand">
+		<span class="advercio-header__logo" aria-hidden="true">Advercio</span>
 		<div>
-			<h1 class="vsk-header__title"><?php echo esc_html( $vsk_title ); ?></h1>
-			<?php if ( ! empty( $vsk_subtitle ) ) : ?>
-				<p class="vsk-header__subtitle"><?php echo esc_html( $vsk_subtitle ); ?></p>
+			<h1 class="advercio-header__title"><?php echo esc_html( $advercio_title ); ?></h1>
+			<?php if ( ! empty( $advercio_subtitle ) ) : ?>
+				<p class="advercio-header__subtitle"><?php echo esc_html( $advercio_subtitle ); ?></p>
 			<?php endif; ?>
 		</div>
 	</div>
-	<?php if ( ! empty( $vsk_actions ) ) : ?>
-		<div class="vsk-header__actions">
-			<?php foreach ( $vsk_actions as $vsk_action ) : ?>
-				<a class="vsk-btn <?php echo ! empty( $vsk_action['primary'] ) ? 'vsk-btn--primary' : 'vsk-btn--ghost'; ?>" href="<?php echo esc_url( $vsk_action['url'] ); ?>"><?php echo esc_html( $vsk_action['label'] ); ?></a>
+	<?php if ( ! empty( $advercio_actions ) ) : ?>
+		<div class="advercio-header__actions">
+			<?php foreach ( $advercio_actions as $advercio_action ) : ?>
+				<a class="advercio-btn <?php echo ! empty( $advercio_action['primary'] ) ? 'advercio-btn--primary' : 'advercio-btn--ghost'; ?>" href="<?php echo esc_url( $advercio_action['url'] ); ?>"><?php echo esc_html( $advercio_action['label'] ); ?></a>
 			<?php endforeach; ?>
 		</div>
 	<?php endif; ?>
 </header>
 <?php
-\VSK\NewsCore\Admin::render_notice();
+\Advercio\NewsCore\Admin::render_notice();

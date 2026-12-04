@@ -1,6 +1,6 @@
 /**
- * VSK News Core: admin interactions.
- * - Confirmation dialogs for destructive links/buttons (data-vsk-confirm).
+ * Advercio News Core: admin interactions.
+ * - Confirmation dialogs for destructive links/buttons (data-advercio-confirm).
  * - Drag-and-drop ordering (jQuery UI Sortable, saved via REST).
  * - Client-side table filter.
  * - Article search for the breaking news link picker.
@@ -12,8 +12,8 @@
 	cfg = cfg || { i18n: {} };
 
 	// Confirmations.
-	$( document ).on( 'click', '[data-vsk-confirm]', function ( event ) {
-		var message = $( this ).attr( 'data-vsk-confirm' ) || cfg.i18n.confirm;
+	$( document ).on( 'click', '[data-advercio-confirm]', function ( event ) {
+		var message = $( this ).attr( 'data-advercio-confirm' ) || cfg.i18n.confirm;
 		if ( ! window.confirm( message ) ) {
 			event.preventDefault();
 			event.stopImmediatePropagation();
@@ -22,11 +22,11 @@
 
 	// Colour pickers.
 	if ( $.fn.wpColorPicker ) {
-		$( '.vsk-color-picker' ).wpColorPicker();
+		$( '.advercio-color-picker' ).wpColorPicker();
 	}
 
 	// Table filter.
-	$( '.vsk-table-filter' ).on( 'input', function () {
+	$( '.advercio-table-filter' ).on( 'input', function () {
 		var term = $( this ).val().toLowerCase();
 		$( $( this ).data( 'target' ) ).find( 'tbody tr' ).each( function () {
 			var match = -1 !== $( this ).text().toLowerCase().indexOf( term );
@@ -38,13 +38,13 @@
 	$( 'table[data-sortable]' ).each( function () {
 		var $table = $( this );
 		var type = $table.data( 'sortable' );
-		var $status = $table.nextAll( '.vsk-sort-status' ).first();
-		var $orderField = $table.closest( 'form' ).find( '.vsk-order-field' );
+		var $status = $table.nextAll( '.advercio-sort-status' ).first();
+		var $orderField = $table.closest( 'form' ).find( '.advercio-order-field' );
 
 		$table.find( 'tbody' ).sortable( {
-			handle: '.vsk-handle',
+			handle: '.advercio-handle',
 			axis: 'y',
-			placeholder: 'vsk-sortable-placeholder',
+			placeholder: 'advercio-sortable-placeholder',
 			helper: function ( e, tr ) {
 				var $orig = tr.children();
 				var $helper = tr.clone();
@@ -80,7 +80,7 @@
 
 	// Article search for <select> pickers.
 	var timer;
-	$( '.vsk-post-search' ).on( 'input', function () {
+	$( '.advercio-post-search' ).on( 'input', function () {
 		var $input = $( this );
 		var $select = $( $input.data( 'select' ) );
 		var term = $.trim( $input.val() );
@@ -94,9 +94,9 @@
 				path: cfg.restPath + '/posts/search?search=' + encodeURIComponent( term )
 			} ).then( function ( posts ) {
 				$input.removeAttr( 'aria-busy' );
-				var $group = $select.find( 'optgroup.vsk-results' );
+				var $group = $select.find( 'optgroup.advercio-results' );
 				if ( ! $group.length ) {
-					$group = $( '<optgroup class="vsk-results" />' ).appendTo( $select );
+					$group = $( '<optgroup class="advercio-results" />' ).appendTo( $select );
 				}
 				$group.attr( 'label', posts.length ? term : cfg.i18n.noResults ).empty();
 				posts.forEach( function ( post ) {
@@ -110,4 +110,4 @@
 			} );
 		}, 350 );
 	} );
-}( jQuery, window.vskNewsCoreAdmin ) );
+}( jQuery, window.advercioNewsCoreAdmin ) );

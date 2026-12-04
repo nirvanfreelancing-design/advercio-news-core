@@ -1,10 +1,10 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "vsk-news-core/trending-news",
+	"name": "advercio-news-core/trending-news",
 	"version": "1.0.0",
-	"title": "VSK Trending News",
-	"category": "vsk-news",
+	"title": "Advercio Trending News",
+	"category": "advercio-news",
 	"icon": "chart-line",
 	"description": "Most viewed articles for a period.",
 	"keywords": [
@@ -12,7 +12,7 @@
 		"popular",
 		"most read"
 	],
-	"textdomain": "vsk-news-core",
+	"textdomain": "advercio-news-core",
 	"attributes": {
 		"count": {
 			"type": "number",
@@ -94,6 +94,6 @@
 			"padding": true
 		}
 	},
-	"editorScript": "vsk-news-core-blocks",
-	"editorStyle": "vsk-news-core-blocks-editor"
+	"editorScript": "advercio-news-core-blocks",
+	"editorStyle": "advercio-news-core-blocks-editor"
 }

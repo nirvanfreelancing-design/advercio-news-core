@@ -2,17 +2,17 @@
 /**
  * Shortcodes mirroring the blocks.
  *
- * [vsk_breaking_news mode="scroll|static" title="" count="10" speed="50" interval="5"]
- * [vsk_featured_news count="6" layout="grid|list|hero" columns="3" category="0"]
- * [vsk_trending_news period="day|week|month|all" count="5" show_rank="1" show_views="0"]
- * [vsk_latest_news count="6" category="0" offset="0"]
- * [vsk_category_news category="12" count="4" title=""]
+ * [advercio_breaking_news mode="scroll|static" title="" count="10" speed="50" interval="5"]
+ * [advercio_featured_news count="6" layout="grid|list|hero" columns="3" category="0"]
+ * [advercio_trending_news period="day|week|month|all" count="5" show_rank="1" show_views="0"]
+ * [advercio_latest_news count="6" category="0" offset="0"]
+ * [advercio_category_news category="12" count="4" title=""]
  * Common: show_image, show_excerpt, show_date, show_label, show_category, image_size, class.
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  */
 
-namespace VSK\NewsCore;
+namespace Advercio\NewsCore;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,11 +27,11 @@ class Shortcodes {
 	 * @return void
 	 */
 	public function register() {
-		add_shortcode( 'vsk_breaking_news', array( $this, 'breaking' ) );
-		add_shortcode( 'vsk_featured_news', array( $this, 'featured' ) );
-		add_shortcode( 'vsk_trending_news', array( $this, 'trending' ) );
-		add_shortcode( 'vsk_latest_news', array( $this, 'latest' ) );
-		add_shortcode( 'vsk_category_news', array( $this, 'category' ) );
+		add_shortcode( 'advercio_breaking_news', array( $this, 'breaking' ) );
+		add_shortcode( 'advercio_featured_news', array( $this, 'featured' ) );
+		add_shortcode( 'advercio_trending_news', array( $this, 'trending' ) );
+		add_shortcode( 'advercio_latest_news', array( $this, 'latest' ) );
+		add_shortcode( 'advercio_category_news', array( $this, 'category' ) );
 	}
 
 	/**
@@ -84,7 +84,7 @@ class Shortcodes {
 	}
 
 	/**
-	 * [vsk_breaking_news].
+	 * [advercio_breaking_news].
 	 *
 	 * @param mixed $atts Attributes.
 	 * @return string
@@ -94,7 +94,7 @@ class Shortcodes {
 	}
 
 	/**
-	 * [vsk_featured_news].
+	 * [advercio_featured_news].
 	 *
 	 * @param mixed $atts Attributes.
 	 * @return string
@@ -104,7 +104,7 @@ class Shortcodes {
 	}
 
 	/**
-	 * [vsk_trending_news].
+	 * [advercio_trending_news].
 	 *
 	 * @param mixed $atts Attributes.
 	 * @return string
@@ -114,7 +114,7 @@ class Shortcodes {
 	}
 
 	/**
-	 * [vsk_latest_news].
+	 * [advercio_latest_news].
 	 *
 	 * @param mixed $atts Attributes.
 	 * @return string
@@ -124,7 +124,7 @@ class Shortcodes {
 	}
 
 	/**
-	 * [vsk_category_news].
+	 * [advercio_category_news].
 	 *
 	 * @param mixed $atts Attributes.
 	 * @return string

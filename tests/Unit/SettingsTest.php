@@ -2,15 +2,15 @@
 /**
  * Settings tests.
  *
- * @package VSK\NewsCore\Tests
+ * @package Advercio\NewsCore\Tests
  */
 
-namespace VSK\NewsCore\Tests\Unit;
+namespace Advercio\NewsCore\Tests\Unit;
 
-use VSK\NewsCore\Settings;
+use Advercio\NewsCore\Settings;
 
 /**
- * @covers \VSK\NewsCore\Settings
+ * @covers \Advercio\NewsCore\Settings
  */
 class SettingsTest extends TestCase {
 

@@ -11,14 +11,14 @@ Unit tests (PHPUnit + Brain Monkey) check the plugin's logic in isolation. They 
 | Activation, migrations, labels, all modules, shortcodes, blocks, REST permissions, view counting, deactivate/reactivate/upgrade/uninstall data safety (48 + 7 checks) | Throwaway **WordPress 7.1.5 on SQLite**, PHP 8.3 |
 | Admin screens load without PHP notices; forms, drag-and-drop, delete confirmations, block editor meta box save and block previews | Same site, headless Chromium |
 
-**Not verified yet**: MySQL/MariaDB (production database engine), the real VSK theme, caching/security plugins, PHP 7.4 at runtime, older WordPress versions (6.2–7.0), multisite, a real update from GitHub Releases, and real visitor traffic.
+**Not verified yet**: MySQL/MariaDB (production database engine), the real VSK Awadh theme, caching/security plugins, PHP 7.4 at runtime, older WordPress versions (6.2–7.0), multisite, a real update from GitHub Releases, and real visitor traffic.
 
 ## 1. Install
 
 - [ ] Take a full backup (files + database) of staging.
-- [ ] Upload `vsk-news-core.zip` from the GitHub Release through Plugins → Add New → Upload. Activate it.
+- [ ] Upload `advercio-news-core.zip` from the GitHub Release through Plugins → Add New → Upload. Activate it.
 - [ ] No PHP errors in `wp-content/debug.log` (enable `WP_DEBUG_LOG` on staging).
-- [ ] Tables `wp_vsk_views_daily` and `wp_vsk_views_total` exist (Settings → Database Maintenance shows row counts).
+- [ ] Tables `wp_advercio_views_daily` and `wp_advercio_views_total` exist (Settings → Database Maintenance shows row counts).
 - [ ] Six default labels exist with colours.
 
 ## 2. Breaking news
@@ -29,7 +29,7 @@ Unit tests (PHPUnit + Brain Monkey) check the plugin's logic in isolation. They 
 - [ ] A scheduled headline appears after its start time and disappears after its end time (allow up to 1 hour for the cache).
 - [ ] Ticking "Breaking news" on an article creates a "From article" headline; unticking disables it.
 - [ ] Deleting asks for confirmation.
-- [ ] `[vsk_breaking_news]` and the block render; the ticker pauses on hover; reduced-motion users get no animation.
+- [ ] `[advercio_breaking_news]` and the block render; the ticker pauses on hover; reduced-motion users get no animation.
 
 ## 3. Featured news
 
@@ -42,14 +42,14 @@ Unit tests (PHPUnit + Brain Monkey) check the plugin's logic in isolation. They 
 
 - [ ] As a logged-out visitor (normal browser, private window), open an article → the views count rises by 1. Reload → no change (dedupe).
 - [ ] As an editor, open an article → no count.
-- [ ] Behind the production CDN/proxy, check that different visitors are counted separately (see the `vsk_news_core_client_ip` filter in VIEW-TRACKING.md).
+- [ ] Behind the production CDN/proxy, check that different visitors are counted separately (see the `advercio_news_core_client_ip` filter in VIEW-TRACKING.md).
 - [ ] With the page cache enabled, cached pages are still counted (check the network tab for `POST …/views/{id}` → 200).
 - [ ] Dashboard figures (today/week/month/total) are plausible; Trending screen filters by period and category.
-- [ ] Security plugins/WAF do not block `POST /wp-json/vsk-news-core/v1/views/*`.
+- [ ] Security plugins/WAF do not block `POST /wp-json/advercio-news-core/v1/views/*`.
 
 ## 5. Article metadata and labels
 
-- [ ] In the block editor, fill every VSK Article Details field, save, reload → values persist.
+- [ ] In the block editor, fill every Advercio Article Details field, save, reload → values persist.
 - [ ] An empty reading time is auto-calculated; a manual value overrides it.
 - [ ] A user with the Author role sees the meta box but cannot change featured/breaking status.
 - [ ] Create, rename, recolour and delete a label; the Posts list label column and filter work.
@@ -58,7 +58,7 @@ Unit tests (PHPUnit + Brain Monkey) check the plugin's logic in isolation. They 
 
 - [ ] Insert all five blocks; inspector controls change the preview; publish; the front end matches.
 - [ ] Test grid/list/hero layouts on mobile (≤ 390 px), tablet and desktop.
-- [ ] With the VSK theme, check that styles do not clash. If the theme styles VSK markup itself, disable "Load the plugin front-end stylesheet".
+- [ ] With the VSK Awadh theme, check that styles do not clash. If the theme styles Advercio markup itself, disable "Load the plugin front-end stylesheet".
 
 ## 7. Settings and maintenance
 
@@ -79,7 +79,7 @@ Unit tests (PHPUnit + Brain Monkey) check the plugin's logic in isolation. They 
 
 ## 10. Performance
 
-- [ ] Query Monitor on the home page with all blocks: no slow (> 50 ms) VSK queries; no duplicate queries in loops.
-- [ ] With a persistent object cache, confirm no `vsknc_` transient rows appear in `wp_options`.
+- [ ] Query Monitor on the home page with all blocks: no slow (> 50 ms) Advercio queries; no duplicate queries in loops.
+- [ ] With a persistent object cache, confirm no `advnc_` transient rows appear in `wp_options`.
 
 Record the WordPress version, PHP version, database version, theme and result for each section in the release pull request.

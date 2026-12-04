@@ -7,13 +7,13 @@
  * but DO NOT replace integration testing inside a real WordPress install.
  * See docs/STAGING-CHECKLIST.md.
  *
- * @package VSK\NewsCore\Tests
+ * @package Advercio\NewsCore\Tests
  */
 
 require_once dirname( __DIR__ ) . '/vendor/autoload.php';
 
 if ( ! defined( 'ABSPATH' ) ) {
-	define( 'ABSPATH', sys_get_temp_dir() . '/vsk-wp/' );
+	define( 'ABSPATH', sys_get_temp_dir() . '/advercio-wp/' );
 }
 require_once __DIR__ . '/phpstan-bootstrap.php';
 
@@ -22,12 +22,12 @@ foreach ( array(
 	'HOUR_IN_SECONDS'   => 3600,
 	'DAY_IN_SECONDS'    => 86400,
 	'ARRAY_A'           => 'ARRAY_A',
-) as $vsk_const => $vsk_value ) {
-	if ( ! defined( $vsk_const ) ) {
-		define( $vsk_const, $vsk_value );
+) as $advercio_const => $advercio_value ) {
+	if ( ! defined( $advercio_const ) ) {
+		define( $advercio_const, $advercio_value );
 	}
 }
 
 require_once __DIR__ . '/stubs/class-wp-error.php';
 require_once dirname( __DIR__ ) . '/includes/class-autoloader.php';
-\VSK\NewsCore\Autoloader::register();
+\Advercio\NewsCore\Autoloader::register();

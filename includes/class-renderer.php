@@ -2,13 +2,13 @@
 /**
  * Shared front-end renderer for blocks and shortcodes.
  *
- * Markup uses BEM classes prefixed "vsk-" so the future VSK Awadh theme can
+ * Markup uses BEM classes prefixed "advercio-" so the future VSK Awadh theme can
  * restyle everything; the bundled stylesheet can be disabled in Settings.
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  */
 
-namespace VSK\NewsCore;
+namespace Advercio\NewsCore;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -33,11 +33,11 @@ class Renderer {
 	 * @return void
 	 */
 	public function register_assets() {
-		if ( ! wp_style_is( 'vsk-news-core', 'registered' ) ) {
-			wp_register_style( 'vsk-news-core', VSK_NEWS_CORE_URL . 'assets/css/frontend.css', array(), VSK_NEWS_CORE_VERSION );
+		if ( ! wp_style_is( 'advercio-news-core', 'registered' ) ) {
+			wp_register_style( 'advercio-news-core', ADVERCIO_NEWS_CORE_URL . 'assets/css/frontend.css', array(), ADVERCIO_NEWS_CORE_VERSION );
 		}
-		if ( ! wp_script_is( 'vsk-news-core-ticker', 'registered' ) ) {
-			wp_register_script( 'vsk-news-core-ticker', VSK_NEWS_CORE_URL . 'assets/js/ticker.js', array(), VSK_NEWS_CORE_VERSION, true );
+		if ( ! wp_script_is( 'advercio-news-core-ticker', 'registered' ) ) {
+			wp_register_script( 'advercio-news-core-ticker', ADVERCIO_NEWS_CORE_URL . 'assets/js/ticker.js', array(), ADVERCIO_NEWS_CORE_VERSION, true );
 		}
 	}
 
@@ -48,10 +48,10 @@ class Renderer {
 	 */
 	public static function enqueue_style() {
 		if ( Settings::get( 'general', 'enable_frontend_css', true ) ) {
-			if ( ! wp_style_is( 'vsk-news-core', 'registered' ) ) {
-				wp_register_style( 'vsk-news-core', VSK_NEWS_CORE_URL . 'assets/css/frontend.css', array(), VSK_NEWS_CORE_VERSION );
+			if ( ! wp_style_is( 'advercio-news-core', 'registered' ) ) {
+				wp_register_style( 'advercio-news-core', ADVERCIO_NEWS_CORE_URL . 'assets/css/frontend.css', array(), ADVERCIO_NEWS_CORE_VERSION );
 			}
-			wp_enqueue_style( 'vsk-news-core' );
+			wp_enqueue_style( 'advercio-news-core' );
 		}
 	}
 
@@ -72,7 +72,7 @@ class Renderer {
 	 */
 	public static function empty_state( $message ) {
 		if ( self::is_editor_preview() ) {
-			return '<div class="vsk-empty-block">' . esc_html( $message ) . '</div>';
+			return '<div class="advercio-empty-block">' . esc_html( $message ) . '</div>';
 		}
 		return '';
 	}
@@ -133,10 +133,10 @@ class Renderer {
 		self::enqueue_style();
 
 		$classes = array(
-			'vsk-news',
-			'vsk-news--' . $variant,
-			'vsk-news--' . $atts['layout'],
-			'vsk-news--cols-' . (int) $atts['columns'],
+			'advercio-news',
+			'advercio-news--' . $variant,
+			'advercio-news--' . $atts['layout'],
+			'advercio-news--cols-' . (int) $atts['columns'],
 		);
 		foreach ( preg_split( '/\s+/', (string) $atts['className'] ) as $class ) {
 			if ( '' !== $class ) {
@@ -150,7 +150,7 @@ class Renderer {
 		?>
 		<section class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>">
 			<?php if ( '' !== $atts['title'] ) : ?>
-				<h2 class="vsk-news__heading">
+				<h2 class="advercio-news__heading">
 					<?php if ( $title_url ) : ?>
 						<a href="<?php echo esc_url( $title_url ); ?>"><?php echo esc_html( $atts['title'] ); ?></a>
 					<?php else : ?>
@@ -158,25 +158,25 @@ class Renderer {
 					<?php endif; ?>
 				</h2>
 			<?php endif; ?>
-			<ol class="vsk-news__list" role="list">
+			<ol class="advercio-news__list" role="list">
 				<?php foreach ( array_values( $posts ) as $index => $post ) : ?>
 					<?php
 					$permalink = get_permalink( $post );
-					$subtitle  = (string) get_post_meta( $post->ID, '_vsk_subtitle', true );
+					$subtitle  = (string) get_post_meta( $post->ID, '_advercio_subtitle', true );
 					?>
-					<li class="vsk-news__item<?php echo 0 === $index ? ' vsk-news__item--first' : ''; ?>">
-						<article class="vsk-card-news">
+					<li class="advercio-news__item<?php echo 0 === $index ? ' advercio-news__item--first' : ''; ?>">
+						<article class="advercio-card-news">
 							<?php if ( $atts['showRank'] ) : ?>
-								<span class="vsk-card-news__rank" aria-hidden="true"><?php echo esc_html( number_format_i18n( $index + 1 ) ); ?></span>
+								<span class="advercio-card-news__rank" aria-hidden="true"><?php echo esc_html( number_format_i18n( $index + 1 ) ); ?></span>
 							<?php endif; ?>
 							<?php if ( $atts['showImage'] && has_post_thumbnail( $post ) ) : ?>
-								<a class="vsk-card-news__media" href="<?php echo esc_url( (string) $permalink ); ?>" tabindex="-1" aria-hidden="true">
+								<a class="advercio-card-news__media" href="<?php echo esc_url( (string) $permalink ); ?>" tabindex="-1" aria-hidden="true">
 									<?php
 									echo get_the_post_thumbnail(
 										$post,
 										$atts['imageSize'],
 										array(
-											'class'   => 'vsk-card-news__image',
+											'class'   => 'advercio-card-news__image',
 											'loading' => 0 === $index && 'hero' === $atts['layout'] ? 'eager' : 'lazy',
 											'alt'     => '',
 										)
@@ -184,9 +184,9 @@ class Renderer {
 									?>
 								</a>
 							<?php endif; ?>
-							<div class="vsk-card-news__body">
+							<div class="advercio-card-news__body">
 								<?php if ( $atts['showLabel'] || $atts['showCategory'] ) : ?>
-									<div class="vsk-card-news__meta-top">
+									<div class="advercio-card-news__meta-top">
 										<?php
 										if ( $atts['showLabel'] ) {
 											echo wp_kses_post( News_Labels::badge_html( $post->ID ) );
@@ -194,15 +194,15 @@ class Renderer {
 										if ( $atts['showCategory'] ) {
 											$cats = get_the_category( $post->ID );
 											if ( $cats ) {
-												printf( '<a class="vsk-card-news__cat" href="%s">%s</a>', esc_url( (string) get_category_link( $cats[0] ) ), esc_html( $cats[0]->name ) );
+												printf( '<a class="advercio-card-news__cat" href="%s">%s</a>', esc_url( (string) get_category_link( $cats[0] ) ), esc_html( $cats[0]->name ) );
 											}
 										}
 										?>
 									</div>
 								<?php endif; ?>
-								<h3 class="vsk-card-news__title"><a href="<?php echo esc_url( (string) $permalink ); ?>"><?php echo esc_html( get_the_title( $post ) ); ?></a></h3>
+								<h3 class="advercio-card-news__title"><a href="<?php echo esc_url( (string) $permalink ); ?>"><?php echo esc_html( get_the_title( $post ) ); ?></a></h3>
 								<?php if ( $atts['showExcerpt'] ) : ?>
-									<p class="vsk-card-news__excerpt">
+									<p class="advercio-card-news__excerpt">
 										<?php
 										$text = '' !== $subtitle ? $subtitle : ( has_excerpt( $post ) ? $post->post_excerpt : $post->post_content );
 										echo esc_html( wp_trim_words( wp_strip_all_tags( strip_shortcodes( $text ) ), $excerpt_words, '…' ) );
@@ -210,15 +210,15 @@ class Renderer {
 									</p>
 								<?php endif; ?>
 								<?php if ( $atts['showDate'] || ( $atts['showViews'] && isset( $views[ $post->ID ] ) ) ) : ?>
-									<div class="vsk-card-news__meta">
+									<div class="advercio-card-news__meta">
 										<?php if ( $atts['showDate'] ) : ?>
 											<time datetime="<?php echo esc_attr( (string) get_the_date( 'c', $post ) ); ?>"><?php echo esc_html( (string) get_the_date( '', $post ) ); ?></time>
 										<?php endif; ?>
 										<?php if ( $atts['showViews'] && isset( $views[ $post->ID ] ) ) : ?>
-											<span class="vsk-card-news__views">
+											<span class="advercio-card-news__views">
 												<?php
 												/* translators: %s: number of views. */
-												echo esc_html( sprintf( _n( '%s view', '%s views', $views[ $post->ID ], 'vsk-news-core' ), number_format_i18n( $views[ $post->ID ] ) ) );
+												echo esc_html( sprintf( _n( '%s view', '%s views', $views[ $post->ID ], 'advercio-news-core' ), number_format_i18n( $views[ $post->ID ] ) ) );
 												?>
 											</span>
 										<?php endif; ?>
@@ -242,7 +242,7 @@ class Renderer {
 	 */
 	public static function breaking_news( array $atts ) {
 		if ( ! Settings::get( 'breaking', 'enabled', true ) && ! is_admin() ) {
-			return self::empty_state( __( 'Breaking news output is disabled in VSK News settings.', 'vsk-news-core' ) );
+			return self::empty_state( __( 'Breaking news output is disabled in Advercio News settings.', 'advercio-news-core' ) );
 		}
 
 		$mode     = isset( $atts['mode'] ) && in_array( $atts['mode'], array( 'scroll', 'static' ), true ) ? $atts['mode'] : (string) Settings::get( 'breaking', 'mode', 'scroll' );
@@ -262,34 +262,34 @@ class Renderer {
 
 		$items = Breaking_News::active_items( $count );
 		if ( empty( $items ) ) {
-			return self::empty_state( __( 'No live breaking news right now.', 'vsk-news-core' ) );
+			return self::empty_state( __( 'No live breaking news right now.', 'advercio-news-core' ) );
 		}
 
 		self::enqueue_style();
-		wp_enqueue_script( 'vsk-news-core-ticker' );
+		wp_enqueue_script( 'advercio-news-core-ticker' );
 
 		$style = sprintf(
-			'--vsk-ticker-bg:%1$s;--vsk-ticker-text:%2$s;--vsk-ticker-label:%3$s;',
+			'--advercio-ticker-bg:%1$s;--advercio-ticker-text:%2$s;--advercio-ticker-label:%3$s;',
 			esc_attr( $colors['bgColor'] ),
 			esc_attr( $colors['textColor'] ),
 			esc_attr( $colors['labelColor'] )
 		);
-		$class = 'vsk-ticker vsk-ticker--' . $mode;
+		$class = 'advercio-ticker advercio-ticker--' . $mode;
 		if ( ! empty( $atts['className'] ) && is_string( $atts['className'] ) ) {
 			$class .= ' ' . implode( ' ', array_map( 'sanitize_html_class', preg_split( '/\s+/', $atts['className'] ) ) );
 		}
 
 		ob_start();
 		?>
-		<div class="<?php echo esc_attr( $class ); ?>" style="<?php echo esc_attr( $style ); ?>" data-mode="<?php echo esc_attr( $mode ); ?>" data-speed="<?php echo esc_attr( (string) $speed ); ?>" data-interval="<?php echo esc_attr( (string) $interval ); ?>" role="region" aria-label="<?php echo esc_attr( '' !== $title ? $title : __( 'Breaking news', 'vsk-news-core' ) ); ?>">
+		<div class="<?php echo esc_attr( $class ); ?>" style="<?php echo esc_attr( $style ); ?>" data-mode="<?php echo esc_attr( $mode ); ?>" data-speed="<?php echo esc_attr( (string) $speed ); ?>" data-interval="<?php echo esc_attr( (string) $interval ); ?>" role="region" aria-label="<?php echo esc_attr( '' !== $title ? $title : __( 'Breaking news', 'advercio-news-core' ) ); ?>">
 			<?php if ( '' !== $title ) : ?>
-				<span class="vsk-ticker__label"><?php echo esc_html( $title ); ?></span>
+				<span class="advercio-ticker__label"><?php echo esc_html( $title ); ?></span>
 			<?php endif; ?>
-			<div class="vsk-ticker__viewport">
-				<ul class="vsk-ticker__track" role="list">
+			<div class="advercio-ticker__viewport">
+				<ul class="advercio-ticker__track" role="list">
 					<?php foreach ( $items as $index => $item ) : ?>
 						<?php $url = isset( $item['link'] ) ? (string) $item['link'] : Breaking_News::resolve_url( $item ); ?>
-						<li class="vsk-ticker__item<?php echo 0 === $index ? ' is-active' : ''; ?>">
+						<li class="advercio-ticker__item<?php echo 0 === $index ? ' is-active' : ''; ?>">
 							<?php if ( '' !== $url ) : ?>
 								<?php $external = 0 !== strpos( $url, home_url() ); ?>
 								<a href="<?php echo esc_url( $url ); ?>"<?php echo $external ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html( $item['headline'] ); ?></a>
@@ -301,7 +301,7 @@ class Renderer {
 				</ul>
 			</div>
 			<?php if ( 'scroll' === $mode ) : ?>
-				<button type="button" class="vsk-ticker__pause" aria-pressed="false"><span class="screen-reader-text"><?php esc_html_e( 'Pause ticker', 'vsk-news-core' ); ?></span><span aria-hidden="true">❚❚</span></button>
+				<button type="button" class="advercio-ticker__pause" aria-pressed="false"><span class="screen-reader-text"><?php esc_html_e( 'Pause ticker', 'advercio-news-core' ); ?></span><span aria-hidden="true">❚❚</span></button>
 			<?php endif; ?>
 		</div>
 		<?php
@@ -321,7 +321,7 @@ class Renderer {
 		$atts  = self::normalize_list_atts( $raw );
 		$posts = Featured_News::get_posts( $atts['count'], $atts['category'] );
 		if ( empty( $posts ) ) {
-			return self::empty_state( __( 'No featured articles. Add some in VSK News → Featured News.', 'vsk-news-core' ) );
+			return self::empty_state( __( 'No featured articles. Add some in Advercio News → Featured News.', 'advercio-news-core' ) );
 		}
 		return self::post_list( $posts, $atts, 'featured' );
 	}
@@ -343,7 +343,7 @@ class Renderer {
 		$period = '' !== $atts['period'] ? $atts['period'] : (string) Settings::get( 'trending', 'default_period', 'week' );
 		$rows   = Trending_News::get_trending( $period, $atts['count'], $atts['category'] );
 		if ( empty( $rows ) ) {
-			return self::empty_state( __( 'No trending articles yet. Rankings appear once articles receive views.', 'vsk-news-core' ) );
+			return self::empty_state( __( 'No trending articles yet. Rankings appear once articles receive views.', 'advercio-news-core' ) );
 		}
 		$posts = array();
 		$views = array();
@@ -375,7 +375,7 @@ class Renderer {
 		}
 		$query = new \WP_Query( $args );
 		if ( ! $query->have_posts() ) {
-			return self::empty_state( __( 'No articles found.', 'vsk-news-core' ) );
+			return self::empty_state( __( 'No articles found.', 'advercio-news-core' ) );
 		}
 		return self::post_list( $query->posts, $atts, 'latest' );
 	}
@@ -389,11 +389,11 @@ class Renderer {
 	public static function category_news( array $raw ) {
 		$atts = self::normalize_list_atts( $raw );
 		if ( ! $atts['category'] ) {
-			return self::empty_state( __( 'Select a category in the block settings.', 'vsk-news-core' ) );
+			return self::empty_state( __( 'Select a category in the block settings.', 'advercio-news-core' ) );
 		}
 		$term = get_term( $atts['category'], 'category' );
 		if ( ! $term instanceof \WP_Term ) {
-			return self::empty_state( __( 'The selected category no longer exists.', 'vsk-news-core' ) );
+			return self::empty_state( __( 'The selected category no longer exists.', 'advercio-news-core' ) );
 		}
 		if ( '' === $atts['title'] ) {
 			$atts['title'] = $term->name;
@@ -410,7 +410,7 @@ class Renderer {
 			)
 		);
 		if ( ! $query->have_posts() ) {
-			return self::empty_state( __( 'No articles in this category yet.', 'vsk-news-core' ) );
+			return self::empty_state( __( 'No articles in this category yet.', 'advercio-news-core' ) );
 		}
 		$link = get_term_link( $term );
 		return self::post_list( $query->posts, $atts, 'category', array(), is_wp_error( $link ) ? '' : $link );

@@ -1,5 +1,5 @@
 /**
- * VSK News Core: breaking news ticker.
+ * Advercio News Core: breaking news ticker.
  * Scroll mode: duplicates the item list once and animates by CSS at a constant px/s speed.
  * Static mode: rotates one headline at a time. Pauses on hover/focus and honours reduced motion.
  */
@@ -9,7 +9,7 @@
 	var reduceMotion = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
 	function initScroll( ticker ) {
-		var track = ticker.querySelector( '.vsk-ticker__track' );
+		var track = ticker.querySelector( '.advercio-ticker__track' );
 		if ( ! track || track.getAttribute( 'data-cloned' ) ) {
 			return;
 		}
@@ -26,10 +26,10 @@
 
 		var speed = parseInt( ticker.getAttribute( 'data-speed' ), 10 ) || 50;
 		var distance = track.scrollWidth / 2;
-		ticker.style.setProperty( '--vsk-ticker-duration', Math.max( 5, distance / speed ) + 's' );
+		ticker.style.setProperty( '--advercio-ticker-duration', Math.max( 5, distance / speed ) + 's' );
 		ticker.classList.add( 'is-ready' );
 
-		var button = ticker.querySelector( '.vsk-ticker__pause' );
+		var button = ticker.querySelector( '.advercio-ticker__pause' );
 		if ( button ) {
 			button.addEventListener( 'click', function () {
 				var paused = ticker.classList.toggle( 'is-paused' );
@@ -39,7 +39,7 @@
 	}
 
 	function initStatic( ticker ) {
-		var items = ticker.querySelectorAll( '.vsk-ticker__item' );
+		var items = ticker.querySelectorAll( '.advercio-ticker__item' );
 		if ( items.length < 2 || reduceMotion ) {
 			return;
 		}
@@ -61,7 +61,7 @@
 	}
 
 	function init() {
-		Array.prototype.forEach.call( document.querySelectorAll( '.vsk-ticker' ), function ( ticker ) {
+		Array.prototype.forEach.call( document.querySelectorAll( '.advercio-ticker' ), function ( ticker ) {
 			if ( 'static' === ticker.getAttribute( 'data-mode' ) ) {
 				initStatic( ticker );
 			} else {

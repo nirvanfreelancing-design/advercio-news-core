@@ -2,10 +2,10 @@
 /**
  * Scheduled maintenance.
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  */
 
-namespace VSK\NewsCore;
+namespace Advercio\NewsCore;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,12 +17,12 @@ class Cron {
 	/**
 	 * Daily hook name.
 	 */
-	const DAILY = 'vsk_news_core_daily';
+	const DAILY = 'advercio_news_core_daily';
 
 	/**
 	 * Hourly hook name (cache refresh for schedule boundaries).
 	 */
-	const HOURLY = 'vsk_news_core_hourly';
+	const HOURLY = 'advercio_news_core_hourly';
 
 	/**
 	 * Register hooks.

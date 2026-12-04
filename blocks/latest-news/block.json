@@ -1,10 +1,10 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "vsk-news-core/latest-news",
+	"name": "advercio-news-core/latest-news",
 	"version": "1.0.0",
-	"title": "VSK Latest News",
-	"category": "vsk-news",
+	"title": "Advercio Latest News",
+	"category": "advercio-news",
 	"icon": "list-view",
 	"description": "Latest published articles, optionally from one category.",
 	"keywords": [
@@ -12,7 +12,7 @@
 		"recent",
 		"news"
 	],
-	"textdomain": "vsk-news-core",
+	"textdomain": "advercio-news-core",
 	"attributes": {
 		"count": {
 			"type": "number",
@@ -79,6 +79,6 @@
 			"padding": true
 		}
 	},
-	"editorScript": "vsk-news-core-blocks",
-	"editorStyle": "vsk-news-core-blocks-editor"
+	"editorScript": "advercio-news-core-blocks",
+	"editorStyle": "advercio-news-core-blocks-editor"
 }

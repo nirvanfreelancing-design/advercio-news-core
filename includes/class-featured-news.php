@@ -3,14 +3,14 @@
  * Featured news manager.
  *
  * Featured state lives in post meta on the article itself:
- * - _vsk_featured        'active' | 'disabled' (absent = not featured)
- * - _vsk_featured_order  int, lower first
- * - _vsk_featured_expiry int UTC timestamp, 0 = never
+ * - _advercio_featured        'active' | 'disabled' (absent = not featured)
+ * - _advercio_featured_order  int, lower first
+ * - _advercio_featured_expiry int UTC timestamp, 0 = never
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  */
 
-namespace VSK\NewsCore;
+namespace Advercio\NewsCore;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -22,14 +22,14 @@ class Featured_News {
 	/**
 	 * Admin page slug.
 	 */
-	const PAGE = 'vsk-news-featured';
+	const PAGE = 'advercio-news-featured';
 
 	/**
 	 * Meta keys.
 	 */
-	const META_STATUS = '_vsk_featured';
-	const META_ORDER  = '_vsk_featured_order';
-	const META_EXPIRY = '_vsk_featured_expiry';
+	const META_STATUS = '_advercio_featured';
+	const META_ORDER  = '_advercio_featured_order';
+	const META_EXPIRY = '_advercio_featured_expiry';
 
 	/**
 	 * Register hooks.
@@ -38,10 +38,10 @@ class Featured_News {
 	 */
 	public function register() {
 		add_action( 'init', array( $this, 'register_meta' ), 6 );
-		add_action( 'admin_post_vsk_featured_add', array( $this, 'handle_add' ) );
-		add_action( 'admin_post_vsk_featured_update', array( $this, 'handle_update' ) );
-		add_action( 'admin_post_vsk_featured_remove', array( $this, 'handle_remove' ) );
-		add_action( 'admin_post_vsk_featured_toggle', array( $this, 'handle_toggle' ) );
+		add_action( 'admin_post_advercio_featured_add', array( $this, 'handle_add' ) );
+		add_action( 'admin_post_advercio_featured_update', array( $this, 'handle_update' ) );
+		add_action( 'admin_post_advercio_featured_remove', array( $this, 'handle_remove' ) );
+		add_action( 'admin_post_advercio_featured_toggle', array( $this, 'handle_toggle' ) );
 	}
 
 	/**
@@ -199,8 +199,8 @@ class Featured_News {
 	 * @return void
 	 */
 	public static function flush_cache() {
-		wp_cache_set( 'vsk_featured_last_changed', microtime(), 'vsk_news_core' );
-		do_action( 'vsk_news_core_featured_changed' );
+		wp_cache_set( 'advercio_featured_last_changed', microtime(), 'advercio_news_core' );
+		do_action( 'advercio_news_core_featured_changed' );
 	}
 
 	/**
@@ -311,7 +311,7 @@ class Featured_News {
 	 */
 	private function guard( $action ) {
 		if ( ! current_user_can( Plugin::editor_capability() ) ) {
-			wp_die( esc_html__( 'You are not allowed to manage featured news.', 'vsk-news-core' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to manage featured news.', 'advercio-news-core' ), 403 );
 		}
 		check_admin_referer( $action );
 	}
@@ -326,8 +326,8 @@ class Featured_News {
 		wp_safe_redirect(
 			add_query_arg(
 				array(
-					'page'       => self::PAGE,
-					'vsk_notice' => $notice,
+					'page'            => self::PAGE,
+					'advercio_notice' => $notice,
 				),
 				admin_url( 'admin.php' )
 			)
@@ -342,7 +342,7 @@ class Featured_News {
 	 * @return void
 	 */
 	public function handle_add() {
-		$this->guard( 'vsk_featured_add' );
+		$this->guard( 'advercio_featured_add' );
 		$ids   = isset( $_POST['post_ids'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['post_ids'] ) ) : array();
 		$added = 0;
 		foreach ( array_filter( $ids ) as $id ) {
@@ -359,7 +359,7 @@ class Featured_News {
 	 * @return void
 	 */
 	public function handle_update() {
-		$this->guard( 'vsk_featured_update' );
+		$this->guard( 'advercio_featured_update' );
 		$expiries = isset( $_POST['expiry'] ) && is_array( $_POST['expiry'] ) ? wp_unslash( $_POST['expiry'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Parsed per item below.
 		foreach ( $expiries as $post_id => $value ) {
 			$post_id = absint( $post_id );
@@ -384,7 +384,7 @@ class Featured_News {
 	 */
 	public function handle_remove() {
 		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
-		$this->guard( 'vsk_featured_remove_' . $id );
+		$this->guard( 'advercio_featured_remove_' . $id );
 		self::remove( $id );
 		$this->redirect( 'featured_removed' );
 	}
@@ -396,7 +396,7 @@ class Featured_News {
 	 */
 	public function handle_toggle() {
 		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
-		$this->guard( 'vsk_featured_toggle_' . $id );
+		$this->guard( 'advercio_featured_toggle_' . $id );
 		$enabled = isset( $_GET['enabled'] ) && '1' === $_GET['enabled'];
 		$this->redirect( self::set_enabled( $id, $enabled ) ? ( $enabled ? 'enabled' : 'disabled' ) : 'error' );
 	}
@@ -409,10 +409,10 @@ class Featured_News {
 	 */
 	public function render_page() {
 		if ( ! current_user_can( Plugin::editor_capability() ) ) {
-			wp_die( esc_html__( 'You are not allowed to manage featured news.', 'vsk-news-core' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to manage featured news.', 'advercio-news-core' ), 403 );
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only search.
-		$search  = isset( $_GET['vsk_search'] ) ? sanitize_text_field( wp_unslash( $_GET['vsk_search'] ) ) : '';
+		$search  = isset( $_GET['advercio_search'] ) ? sanitize_text_field( wp_unslash( $_GET['advercio_search'] ) ) : '';
 		$results = array();
 		if ( '' !== $search ) {
 			$results = get_posts(
@@ -427,6 +427,6 @@ class Featured_News {
 		}
 		$featured = self::all_posts();
 		$now      = time();
-		include VSK_NEWS_CORE_PATH . 'admin/views/featured.php';
+		include ADVERCIO_NEWS_CORE_PATH . 'admin/views/featured.php';
 	}
 }

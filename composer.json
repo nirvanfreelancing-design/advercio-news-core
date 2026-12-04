@@ -1,11 +1,11 @@
 {
-    "name": "vsk-awadh/vsk-news-core",
-    "description": "Editorial news management plugin for the VSK Awadh WordPress website.",
+    "name": "advercio/advercio-news-core",
+    "description": "Editorial news management plugin for WordPress news sites.",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
-    "homepage": "https://vskawadh.com",
+    "homepage": "https://github.com/nirvanfreelancing-design/advercio-news-core",
     "authors": [
-        { "name": "VSK Awadh", "homepage": "https://vskawadh.com" }
+        { "name": "Advercio", "homepage": "https://github.com/nirvanfreelancing-design/advercio-news-core" }
     ],
     "require": {
         "php": ">=7.4",
@@ -24,7 +24,7 @@
         "php-stubs/wordpress-stubs": "^6.6"
     },
     "autoload-dev": {
-        "psr-4": { "VSK\\NewsCore\\Tests\\": "tests/" }
+        "psr-4": { "Advercio\\NewsCore\\Tests\\": "tests/" }
     },
     "config": {
         "optimize-autoloader": true,

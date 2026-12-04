@@ -2,30 +2,30 @@
 /**
  * Autoloader, installer, shortcodes, renderer and release metadata tests.
  *
- * @package VSK\NewsCore\Tests
+ * @package Advercio\NewsCore\Tests
  */
 
-namespace VSK\NewsCore\Tests\Unit;
+namespace Advercio\NewsCore\Tests\Unit;
 
 use Brain\Monkey\Functions;
-use VSK\NewsCore\Autoloader;
-use VSK\NewsCore\Blocks;
-use VSK\NewsCore\Installer;
-use VSK\NewsCore\Renderer;
-use VSK\NewsCore\Shortcodes;
+use Advercio\NewsCore\Autoloader;
+use Advercio\NewsCore\Blocks;
+use Advercio\NewsCore\Installer;
+use Advercio\NewsCore\Renderer;
+use Advercio\NewsCore\Shortcodes;
 
 /**
- * @covers \VSK\NewsCore\Autoloader
- * @covers \VSK\NewsCore\Installer
- * @covers \VSK\NewsCore\Shortcodes
- * @covers \VSK\NewsCore\Renderer
+ * @covers \Advercio\NewsCore\Autoloader
+ * @covers \Advercio\NewsCore\Installer
+ * @covers \Advercio\NewsCore\Shortcodes
+ * @covers \Advercio\NewsCore\Renderer
  */
 class InfrastructureTest extends TestCase {
 
 	public function test_autoloader_maps_class_names_to_wordpress_file_names() {
 		$root = dirname( __DIR__, 2 );
-		$this->assertSame( $root . '/includes/class-breaking-news.php', Autoloader::file_for( 'VSK\\NewsCore\\Breaking_News' ) );
-		$this->assertSame( $root . '/includes/class-rest-api.php', Autoloader::file_for( 'VSK\\NewsCore\\Rest_Api' ) );
+		$this->assertSame( $root . '/includes/class-breaking-news.php', Autoloader::file_for( 'Advercio\\NewsCore\\Breaking_News' ) );
+		$this->assertSame( $root . '/includes/class-rest-api.php', Autoloader::file_for( 'Advercio\\NewsCore\\Rest_Api' ) );
 		$this->assertNull( Autoloader::file_for( 'Other\\Thing' ) );
 	}
 
@@ -34,7 +34,7 @@ class InfrastructureTest extends TestCase {
 			$this->assertFileExists( $file );
 		}
 		foreach ( array( 'Plugin', 'Installer', 'Settings', 'News_Labels', 'Article_Meta', 'Breaking_News', 'Featured_News', 'Trending_News', 'View_Limiter', 'Renderer', 'Blocks', 'Shortcodes', 'Rest_Api', 'Cron', 'Updater', 'Admin', 'Dashboard' ) as $class ) {
-			$this->assertFileExists( Autoloader::file_for( 'VSK\\NewsCore\\' . $class ), $class );
+			$this->assertFileExists( Autoloader::file_for( 'Advercio\\NewsCore\\' . $class ), $class );
 		}
 	}
 
@@ -53,7 +53,7 @@ class InfrastructureTest extends TestCase {
 		$sorted   = $versions;
 		usort( $sorted, 'version_compare' );
 		$this->assertSame( $sorted, $versions );
-		$this->assertSame( VSK_NEWS_CORE_DB_VERSION, end( $versions ) );
+		$this->assertSame( ADVERCIO_NEWS_CORE_DB_VERSION, end( $versions ) );
 		foreach ( Installer::migrations() as $callback ) {
 			$this->assertIsCallable( $callback );
 		}
@@ -112,18 +112,18 @@ class InfrastructureTest extends TestCase {
 			$file = $root . '/blocks/' . $dir . '/block.json';
 			$this->assertFileExists( $file );
 			$json = json_decode( (string) file_get_contents( $file ), true );
-			$this->assertSame( 'vsk-news-core/' . $dir, $json['name'] );
-			$this->assertSame( 'vsk-news-core-blocks', $json['editorScript'] );
-			$this->assertSame( 'vsk-news-core', $json['textdomain'] );
+			$this->assertSame( 'advercio-news-core/' . $dir, $json['name'] );
+			$this->assertSame( 'advercio-news-core-blocks', $json['editorScript'] );
+			$this->assertSame( 'advercio-news-core', $json['textdomain'] );
 		}
 	}
 
 	public function test_versions_are_consistent_across_release_files() {
 		$root   = dirname( __DIR__, 2 );
-		$main   = (string) file_get_contents( $root . '/vsk-news-core.php' );
+		$main   = (string) file_get_contents( $root . '/advercio-news-core.php' );
 		$readme = (string) file_get_contents( $root . '/readme.txt' );
 		preg_match( '/^\s*\*\s*Version:\s*(\S+)/m', $main, $header );
-		preg_match( "/define\\( 'VSK_NEWS_CORE_VERSION', '([^']+)' \\)/", $main, $constant );
+		preg_match( "/define\\( 'ADVERCIO_NEWS_CORE_VERSION', '([^']+)' \\)/", $main, $constant );
 		preg_match( '/^Stable tag:\s*(\S+)/m', $readme, $stable );
 		$this->assertMatchesRegularExpression( '/^\d+\.\d+\.\d+$/', $header[1], 'Semantic version required.' );
 		$this->assertSame( $header[1], $constant[1] );

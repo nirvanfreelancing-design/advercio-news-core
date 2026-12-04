@@ -3,14 +3,14 @@
  * Article view tracking and trending rankings.
  *
  * Storage:
- * - {prefix}vsk_views_daily  (post_id, view_date) => views   — rankings by period
- * - {prefix}vsk_views_total  post_id => views                 — all-time totals
+ * - {prefix}advercio_views_daily  (post_id, view_date) => views   — rankings by period
+ * - {prefix}advercio_views_total  post_id => views                 — all-time totals
  * Each counted view costs two single-row upserts on primary keys.
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  */
 
-namespace VSK\NewsCore;
+namespace Advercio\NewsCore;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -22,7 +22,7 @@ class Trending_News {
 	/**
 	 * Admin page slug.
 	 */
-	const PAGE = 'vsk-news-trending';
+	const PAGE = 'advercio-news-trending';
 
 	/**
 	 * Supported periods => days (0 = all time, 1 = today).
@@ -37,7 +37,7 @@ class Trending_News {
 	/**
 	 * Cache group / version key.
 	 */
-	const CACHE_GROUP = 'vsk_news_core';
+	const CACHE_GROUP = 'advercio_news_core';
 
 	/**
 	 * Result codes of track().
@@ -78,10 +78,10 @@ class Trending_News {
 		if ( Settings::get( 'trending', 'exclude_editors', true ) && current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
-		wp_enqueue_script( 'vsk-news-core-views', VSK_NEWS_CORE_URL . 'assets/js/views.js', array(), VSK_NEWS_CORE_VERSION, true );
+		wp_enqueue_script( 'advercio-news-core-views', ADVERCIO_NEWS_CORE_URL . 'assets/js/views.js', array(), ADVERCIO_NEWS_CORE_VERSION, true );
 		wp_localize_script(
-			'vsk-news-core-views',
-			'vskNewsCoreViews',
+			'advercio-news-core-views',
+			'advercioNewsCoreViews',
 			array(
 				'endpoint' => esc_url_raw( rest_url( Rest_Api::NAMESPACE_V1 . '/views/' . $post_id ) ),
 				'postId'   => $post_id,
@@ -90,7 +90,7 @@ class Trending_News {
 			)
 		);
 		if ( function_exists( 'wp_script_add_data' ) ) {
-			wp_script_add_data( 'vsk-news-core-views', 'strategy', 'defer' );
+			wp_script_add_data( 'advercio-news-core-views', 'strategy', 'defer' );
 		}
 	}
 
@@ -110,13 +110,13 @@ class Trending_News {
 		 *
 		 * @param string $pattern PCRE pattern.
 		 */
-		$pattern = (string) apply_filters( 'vsk_news_core_bot_pattern', $pattern );
+		$pattern = (string) apply_filters( 'advercio_news_core_bot_pattern', $pattern );
 		return (bool) preg_match( $pattern, (string) $user_agent );
 	}
 
 	/**
 	 * Client IP. Uses REMOTE_ADDR only by default because forwarding headers can be spoofed.
-	 * Sites behind a trusted proxy/CDN can use the vsk_news_core_client_ip filter.
+	 * Sites behind a trusted proxy/CDN can use the advercio_news_core_client_ip filter.
 	 *
 	 * @return string
 	 */
@@ -127,7 +127,7 @@ class Trending_News {
 		 *
 		 * @param string $ip IP address.
 		 */
-		$ip = (string) apply_filters( 'vsk_news_core_client_ip', $ip );
+		$ip = (string) apply_filters( 'advercio_news_core_client_ip', $ip );
 		return filter_var( $ip, FILTER_VALIDATE_IP ) ? $ip : '0.0.0.0';
 	}
 
@@ -212,7 +212,7 @@ class Trending_News {
 		 *
 		 * @param int $post_id Post id.
 		 */
-		do_action( 'vsk_news_core_view_recorded', $post_id );
+		do_action( 'advercio_news_core_view_recorded', $post_id );
 		return false !== $ok1 && false !== $ok2;
 	}
 
@@ -249,7 +249,7 @@ class Trending_News {
 	 * @return string
 	 */
 	private static function cache_version() {
-		$version = get_option( 'vsk_news_core_views_cache_v', '1' );
+		$version = get_option( 'advercio_news_core_views_cache_v', '1' );
 		return (string) $version;
 	}
 
@@ -259,7 +259,7 @@ class Trending_News {
 	 * @return void
 	 */
 	public static function flush_cache() {
-		update_option( 'vsk_news_core_views_cache_v', (string) time(), false );
+		update_option( 'advercio_news_core_views_cache_v', (string) time(), false );
 	}
 
 	/**
@@ -273,7 +273,7 @@ class Trending_News {
 		global $wpdb;
 		$period = self::sanitize_period( $period );
 		$limit  = max( 1, min( 100, (int) $limit ) );
-		$key    = 'vsknc_top_' . md5( $period . '|' . $limit . '|' . self::cache_version() . '|' . current_time( 'Y-m-d' ) );
+		$key    = 'advnc_top_' . md5( $period . '|' . $limit . '|' . self::cache_version() . '|' . current_time( 'Y-m-d' ) );
 		$cached = get_transient( $key );
 		if ( is_array( $cached ) ) {
 			return $cached;
@@ -366,7 +366,7 @@ class Trending_News {
 	 */
 	public static function stats() {
 		global $wpdb;
-		$key    = 'vsknc_stats_' . md5( self::cache_version() . current_time( 'Y-m-d H' ) . floor( (int) current_time( 'i' ) / 5 ) );
+		$key    = 'advnc_stats_' . md5( self::cache_version() . current_time( 'Y-m-d H' ) . floor( (int) current_time( 'i' ) / 5 ) );
 		$cached = get_transient( $key );
 		if ( is_array( $cached ) ) {
 			return $cached;
@@ -466,7 +466,7 @@ class Trending_News {
 	 */
 	public function render_page() {
 		if ( ! current_user_can( 'edit_posts' ) ) {
-			wp_die( esc_html__( 'You are not allowed to view statistics.', 'vsk-news-core' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to view statistics.', 'advercio-news-core' ), 403 );
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only filter.
 		$period = self::sanitize_period( isset( $_GET['period'] ) ? sanitize_key( wp_unslash( $_GET['period'] ) ) : '' );
@@ -474,6 +474,6 @@ class Trending_News {
 		$category = isset( $_GET['cat'] ) ? absint( $_GET['cat'] ) : 0;
 		$rows     = self::get_trending( $period, 25, $category );
 		$stats    = self::stats();
-		include VSK_NEWS_CORE_PATH . 'admin/views/trending.php';
+		include ADVERCIO_NEWS_CORE_PATH . 'admin/views/trending.php';
 	}
 }

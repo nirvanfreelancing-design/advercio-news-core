@@ -1,17 +1,17 @@
 /**
- * VSK News Core: article view beacon.
+ * Advercio News Core: article view beacon.
  * Sends one request per article per dedupe window (client-side guard in localStorage);
  * the server applies its own duplicate and rate limits as well.
  */
 ( function () {
 	'use strict';
 
-	var cfg = window.vskNewsCoreViews;
+	var cfg = window.advercioNewsCoreViews;
 	if ( ! cfg || ! cfg.endpoint || ! window.fetch ) {
 		return;
 	}
 
-	var key = 'vsk_v_' + cfg.postId;
+	var key = 'advercio_v_' + cfg.postId;
 	var now = Date.now();
 	try {
 		var last = parseInt( window.localStorage.getItem( key ), 10 ) || 0;

@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="VSK News Core">
-	<description>WordPress Coding Standards + PHP compatibility for VSK News Core.</description>
+<ruleset name="Advercio News Core">
+	<description>WordPress Coding Standards + PHP compatibility for Advercio News Core.</description>
 
 	<file>.</file>
 	<exclude-pattern>/vendor/*</exclude-pattern>
@@ -32,15 +32,15 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="vsk-news-core"/>
+				<element value="advercio-news-core"/>
 			</property>
 		</properties>
 	</rule>
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="vsk_news_core"/>
-				<element value="VSK\NewsCore"/>
+				<element value="advercio_news_core"/>
+				<element value="Advercio\NewsCore"/>
 			</property>
 		</properties>
 		<!-- View templates are included inside methods: their variables are local, not global. -->

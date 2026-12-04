@@ -2,15 +2,15 @@
 /**
  * Featured news tests.
  *
- * @package VSK\NewsCore\Tests
+ * @package Advercio\NewsCore\Tests
  */
 
-namespace VSK\NewsCore\Tests\Unit;
+namespace Advercio\NewsCore\Tests\Unit;
 
-use VSK\NewsCore\Featured_News;
+use Advercio\NewsCore\Featured_News;
 
 /**
- * @covers \VSK\NewsCore\Featured_News
+ * @covers \Advercio\NewsCore\Featured_News
  */
 class FeaturedNewsTest extends TestCase {
 

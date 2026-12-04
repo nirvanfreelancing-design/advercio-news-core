@@ -2,17 +2,17 @@
 /**
  * Trending / view tracking tests.
  *
- * @package VSK\NewsCore\Tests
+ * @package Advercio\NewsCore\Tests
  */
 
-namespace VSK\NewsCore\Tests\Unit;
+namespace Advercio\NewsCore\Tests\Unit;
 
-use VSK\NewsCore\Trending_News;
-use VSK\NewsCore\View_Limiter;
+use Advercio\NewsCore\Trending_News;
+use Advercio\NewsCore\View_Limiter;
 
 /**
- * @covers \VSK\NewsCore\Trending_News
- * @covers \VSK\NewsCore\View_Limiter
+ * @covers \Advercio\NewsCore\Trending_News
+ * @covers \Advercio\NewsCore\View_Limiter
  */
 class TrendingNewsTest extends TestCase {
 

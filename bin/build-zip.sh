@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Build the production ZIP: build/vsk-news-core.zip with root folder vsk-news-core/.
+# Build the production ZIP: build/advercio-news-core.zip with root folder advercio-news-core/.
 # Includes production Composer dependencies (Plugin Update Checker) and excludes
 # everything listed in .distignore (tests, dev tooling, dev vendor/).
 set -euo pipefail
 
-SLUG="vsk-news-core"
+SLUG="advercio-news-core"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BUILD="$ROOT/build"
 STAGE="$BUILD/$SLUG"

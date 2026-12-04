@@ -2,10 +2,10 @@
 /**
  * Plugin settings (Settings API).
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  */
 
-namespace VSK\NewsCore;
+namespace Advercio\NewsCore;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,17 +17,17 @@ class Settings {
 	/**
 	 * Option name.
 	 */
-	const OPTION = 'vsk_news_core_settings';
+	const OPTION = 'advercio_news_core_settings';
 
 	/**
 	 * Settings group.
 	 */
-	const GROUP = 'vsk_news_core_settings_group';
+	const GROUP = 'advercio_news_core_settings_group';
 
 	/**
 	 * Settings page slug.
 	 */
-	const PAGE = 'vsk-news-core-settings';
+	const PAGE = 'advercio-news-core-settings';
 
 	/**
 	 * Per-request cache of the option.
@@ -60,15 +60,15 @@ class Settings {
 	 */
 	public static function tabs() {
 		return array(
-			'general'     => __( 'General', 'vsk-news-core' ),
-			'breaking'    => __( 'Breaking News', 'vsk-news-core' ),
-			'featured'    => __( 'Featured News', 'vsk-news-core' ),
-			'trending'    => __( 'Trending News', 'vsk-news-core' ),
-			'meta'        => __( 'Article Metadata', 'vsk-news-core' ),
-			'labels'      => __( 'Editorial Labels', 'vsk-news-core' ),
-			'display'     => __( 'Display', 'vsk-news-core' ),
-			'maintenance' => __( 'Database Maintenance', 'vsk-news-core' ),
-			'updates'     => __( 'Plugin Updates', 'vsk-news-core' ),
+			'general'     => __( 'General', 'advercio-news-core' ),
+			'breaking'    => __( 'Breaking News', 'advercio-news-core' ),
+			'featured'    => __( 'Featured News', 'advercio-news-core' ),
+			'trending'    => __( 'Trending News', 'advercio-news-core' ),
+			'meta'        => __( 'Article Metadata', 'advercio-news-core' ),
+			'labels'      => __( 'Editorial Labels', 'advercio-news-core' ),
+			'display'     => __( 'Display', 'advercio-news-core' ),
+			'maintenance' => __( 'Database Maintenance', 'advercio-news-core' ),
+			'updates'     => __( 'Plugin Updates', 'advercio-news-core' ),
 		);
 	}
 
@@ -86,65 +86,65 @@ class Settings {
 				'enable_frontend_css' => array(
 					'type'    => 'bool',
 					'default' => true,
-					'label'   => __( 'Load the plugin front-end stylesheet', 'vsk-news-core' ),
-					'help'    => __( 'Disable if your theme fully styles VSK blocks itself.', 'vsk-news-core' ),
+					'label'   => __( 'Load the plugin front-end stylesheet', 'advercio-news-core' ),
+					'help'    => __( 'Disable if your theme fully styles Advercio blocks itself.', 'advercio-news-core' ),
 				),
 			),
 			'breaking'    => array(
 				'enabled'     => array(
 					'type'    => 'bool',
 					'default' => true,
-					'label'   => __( 'Enable breaking news ticker output', 'vsk-news-core' ),
+					'label'   => __( 'Enable breaking news ticker output', 'advercio-news-core' ),
 				),
 				'title'       => array(
 					'type'    => 'text',
 					'default' => 'ब्रेकिंग न्यूज़',
-					'label'   => __( 'Ticker label', 'vsk-news-core' ),
+					'label'   => __( 'Ticker label', 'advercio-news-core' ),
 				),
 				'mode'        => array(
 					'type'    => 'select',
 					'default' => 'scroll',
 					'choices' => array(
-						'scroll' => __( 'Scrolling ticker', 'vsk-news-core' ),
-						'static' => __( 'Static ticker (rotating)', 'vsk-news-core' ),
+						'scroll' => __( 'Scrolling ticker', 'advercio-news-core' ),
+						'static' => __( 'Static ticker (rotating)', 'advercio-news-core' ),
 					),
-					'label'   => __( 'Default display mode', 'vsk-news-core' ),
+					'label'   => __( 'Default display mode', 'advercio-news-core' ),
 				),
 				'speed'       => array(
 					'type'    => 'int',
 					'default' => 50,
 					'min'     => 10,
 					'max'     => 300,
-					'label'   => __( 'Scroll speed (pixels per second)', 'vsk-news-core' ),
+					'label'   => __( 'Scroll speed (pixels per second)', 'advercio-news-core' ),
 				),
 				'interval'    => array(
 					'type'    => 'int',
 					'default' => 5,
 					'min'     => 2,
 					'max'     => 60,
-					'label'   => __( 'Static ticker rotation interval (seconds)', 'vsk-news-core' ),
+					'label'   => __( 'Static ticker rotation interval (seconds)', 'advercio-news-core' ),
 				),
 				'max_items'   => array(
 					'type'    => 'int',
 					'default' => 10,
 					'min'     => 1,
 					'max'     => 50,
-					'label'   => __( 'Maximum headlines shown', 'vsk-news-core' ),
+					'label'   => __( 'Maximum headlines shown', 'advercio-news-core' ),
 				),
 				'bg_color'    => array(
 					'type'    => 'color',
 					'default' => '#A51D16',
-					'label'   => __( 'Ticker background colour', 'vsk-news-core' ),
+					'label'   => __( 'Ticker background colour', 'advercio-news-core' ),
 				),
 				'text_color'  => array(
 					'type'    => 'color',
 					'default' => '#FFFFFF',
-					'label'   => __( 'Ticker text colour', 'vsk-news-core' ),
+					'label'   => __( 'Ticker text colour', 'advercio-news-core' ),
 				),
 				'label_color' => array(
 					'type'    => 'color',
 					'default' => '#142B45',
-					'label'   => __( 'Ticker label background colour', 'vsk-news-core' ),
+					'label'   => __( 'Ticker label background colour', 'advercio-news-core' ),
 				),
 			),
 			'featured'    => array(
@@ -153,97 +153,97 @@ class Settings {
 					'default' => 6,
 					'min'     => 1,
 					'max'     => 50,
-					'label'   => __( 'Default number of featured articles', 'vsk-news-core' ),
+					'label'   => __( 'Default number of featured articles', 'advercio-news-core' ),
 				),
 				'default_expiry_days' => array(
 					'type'    => 'int',
 					'default' => 0,
 					'min'     => 0,
 					'max'     => 365,
-					'label'   => __( 'Default expiry (days, 0 = never)', 'vsk-news-core' ),
+					'label'   => __( 'Default expiry (days, 0 = never)', 'advercio-news-core' ),
 				),
 			),
 			'trending'    => array(
 				'enabled'         => array(
 					'type'    => 'bool',
 					'default' => true,
-					'label'   => __( 'Track article views', 'vsk-news-core' ),
+					'label'   => __( 'Track article views', 'advercio-news-core' ),
 				),
 				'default_period'  => array(
 					'type'    => 'select',
 					'default' => 'week',
 					'choices' => array(
-						'day'   => __( 'Today', 'vsk-news-core' ),
-						'week'  => __( 'Last 7 days', 'vsk-news-core' ),
-						'month' => __( 'Last 30 days', 'vsk-news-core' ),
-						'all'   => __( 'All time', 'vsk-news-core' ),
+						'day'   => __( 'Today', 'advercio-news-core' ),
+						'week'  => __( 'Last 7 days', 'advercio-news-core' ),
+						'month' => __( 'Last 30 days', 'advercio-news-core' ),
+						'all'   => __( 'All time', 'advercio-news-core' ),
 					),
-					'label'   => __( 'Default trending period', 'vsk-news-core' ),
+					'label'   => __( 'Default trending period', 'advercio-news-core' ),
 				),
 				'dedupe_minutes'  => array(
 					'type'    => 'int',
 					'default' => 30,
 					'min'     => 1,
 					'max'     => 1440,
-					'label'   => __( 'Count a visitor once per article every N minutes', 'vsk-news-core' ),
+					'label'   => __( 'Count a visitor once per article every N minutes', 'advercio-news-core' ),
 				),
 				'rate_limit'      => array(
 					'type'    => 'int',
 					'default' => 60,
 					'min'     => 5,
 					'max'     => 1000,
-					'label'   => __( 'Maximum counted views per visitor per hour', 'vsk-news-core' ),
+					'label'   => __( 'Maximum counted views per visitor per hour', 'advercio-news-core' ),
 				),
 				'exclude_editors' => array(
 					'type'    => 'bool',
 					'default' => true,
-					'label'   => __( 'Exclude views by users who can edit the article (incl. previews)', 'vsk-news-core' ),
+					'label'   => __( 'Exclude views by users who can edit the article (incl. previews)', 'advercio-news-core' ),
 				),
 				'exclude_bots'    => array(
 					'type'    => 'bool',
 					'default' => true,
-					'label'   => __( 'Exclude known bots and crawlers', 'vsk-news-core' ),
+					'label'   => __( 'Exclude known bots and crawlers', 'advercio-news-core' ),
 				),
 				'retention_days'  => array(
 					'type'    => 'int',
 					'default' => 400,
 					'min'     => 31,
 					'max'     => 3650,
-					'label'   => __( 'Keep daily view history for N days', 'vsk-news-core' ),
-					'help'    => __( 'All-time totals are kept permanently.', 'vsk-news-core' ),
+					'label'   => __( 'Keep daily view history for N days', 'advercio-news-core' ),
+					'help'    => __( 'All-time totals are kept permanently.', 'advercio-news-core' ),
 				),
 				'cache_minutes'   => array(
 					'type'    => 'int',
 					'default' => 10,
 					'min'     => 1,
 					'max'     => 1440,
-					'label'   => __( 'Cache trending rankings for N minutes', 'vsk-news-core' ),
+					'label'   => __( 'Cache trending rankings for N minutes', 'advercio-news-core' ),
 				),
 			),
 			'meta'        => array(
 				'auto_reading_time' => array(
 					'type'    => 'bool',
 					'default' => true,
-					'label'   => __( 'Calculate reading time automatically when empty', 'vsk-news-core' ),
+					'label'   => __( 'Calculate reading time automatically when empty', 'advercio-news-core' ),
 				),
 				'words_per_minute'  => array(
 					'type'    => 'int',
 					'default' => 200,
 					'min'     => 50,
 					'max'     => 1000,
-					'label'   => __( 'Reading speed (words per minute)', 'vsk-news-core' ),
+					'label'   => __( 'Reading speed (words per minute)', 'advercio-news-core' ),
 				),
 			),
 			'labels'      => array(
 				'show_in_blocks' => array(
 					'type'    => 'bool',
 					'default' => true,
-					'label'   => __( 'Show editorial labels in VSK blocks', 'vsk-news-core' ),
+					'label'   => __( 'Show editorial labels in Advercio blocks', 'advercio-news-core' ),
 				),
 				'admin_column'   => array(
 					'type'    => 'bool',
 					'default' => true,
-					'label'   => __( 'Show label column and filter on the Posts screen', 'vsk-news-core' ),
+					'label'   => __( 'Show label column and filter on the Posts screen', 'advercio-news-core' ),
 				),
 			),
 			'display'     => array(
@@ -251,49 +251,49 @@ class Settings {
 					'type'    => 'select',
 					'default' => 'medium_large',
 					'choices' => array(
-						'thumbnail'    => __( 'Thumbnail', 'vsk-news-core' ),
-						'medium'       => __( 'Medium', 'vsk-news-core' ),
-						'medium_large' => __( 'Medium large', 'vsk-news-core' ),
-						'large'        => __( 'Large', 'vsk-news-core' ),
+						'thumbnail'    => __( 'Thumbnail', 'advercio-news-core' ),
+						'medium'       => __( 'Medium', 'advercio-news-core' ),
+						'medium_large' => __( 'Medium large', 'advercio-news-core' ),
+						'large'        => __( 'Large', 'advercio-news-core' ),
 					),
-					'label'   => __( 'Default image size', 'vsk-news-core' ),
+					'label'   => __( 'Default image size', 'advercio-news-core' ),
 				),
 				'show_image'    => array(
 					'type'    => 'bool',
 					'default' => true,
-					'label'   => __( 'Show images by default', 'vsk-news-core' ),
+					'label'   => __( 'Show images by default', 'advercio-news-core' ),
 				),
 				'show_excerpt'  => array(
 					'type'    => 'bool',
 					'default' => true,
-					'label'   => __( 'Show excerpts by default', 'vsk-news-core' ),
+					'label'   => __( 'Show excerpts by default', 'advercio-news-core' ),
 				),
 				'show_date'     => array(
 					'type'    => 'bool',
 					'default' => true,
-					'label'   => __( 'Show dates by default', 'vsk-news-core' ),
+					'label'   => __( 'Show dates by default', 'advercio-news-core' ),
 				),
 				'excerpt_words' => array(
 					'type'    => 'int',
 					'default' => 25,
 					'min'     => 5,
 					'max'     => 100,
-					'label'   => __( 'Excerpt length (words)', 'vsk-news-core' ),
+					'label'   => __( 'Excerpt length (words)', 'advercio-news-core' ),
 				),
 			),
 			'maintenance' => array(
 				'delete_on_uninstall' => array(
 					'type'    => 'bool',
 					'default' => false,
-					'label'   => __( 'Delete all VSK News Core data when the plugin is deleted', 'vsk-news-core' ),
-					'help'    => __( 'Leave unchecked to keep breaking news, view statistics, metadata and labels if the plugin is removed.', 'vsk-news-core' ),
+					'label'   => __( 'Delete all Advercio News Core data when the plugin is deleted', 'advercio-news-core' ),
+					'help'    => __( 'Leave unchecked to keep breaking news, view statistics, metadata and labels if the plugin is removed.', 'advercio-news-core' ),
 				),
 			),
 			'updates'     => array(
 				'enable_updates' => array(
 					'type'    => 'bool',
 					'default' => true,
-					'label'   => __( 'Check GitHub Releases for plugin updates', 'vsk-news-core' ),
+					'label'   => __( 'Check GitHub Releases for plugin updates', 'advercio-news-core' ),
 				),
 			),
 		);

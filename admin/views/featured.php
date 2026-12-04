@@ -2,7 +2,7 @@
 /**
  * Featured news manager.
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  *
  * @var string     $search
  * @var \WP_Post[] $results
@@ -12,150 +12,150 @@
 
 defined( 'ABSPATH' ) || exit;
 
-use VSK\NewsCore\Breaking_News;
-use VSK\NewsCore\Featured_News;
-use VSK\NewsCore\News_Labels;
+use Advercio\NewsCore\Breaking_News;
+use Advercio\NewsCore\Featured_News;
+use Advercio\NewsCore\News_Labels;
 
-$vsk_title    = __( 'Featured News', 'vsk-news-core' );
-$vsk_subtitle = __( 'Choose and order the articles shown in featured sections.', 'vsk-news-core' );
-$vsk_actions  = array();
+$advercio_title    = __( 'Featured News', 'advercio-news-core' );
+$advercio_subtitle = __( 'Choose and order the articles shown in featured sections.', 'advercio-news-core' );
+$advercio_actions  = array();
 ?>
-<div class="wrap vsk-wrap">
+<div class="wrap advercio-wrap">
 	<?php require __DIR__ . '/partials-header.php'; ?>
 
-	<div class="vsk-columns">
-		<section class="vsk-card vsk-columns__main">
-			<div class="vsk-card__head">
-				<h2><?php esc_html_e( 'Featured articles', 'vsk-news-core' ); ?></h2>
-				<span class="vsk-muted"><?php esc_html_e( 'Drag to reorder. Expired or disabled articles are kept but not shown.', 'vsk-news-core' ); ?></span>
+	<div class="advercio-columns">
+		<section class="advercio-card advercio-columns__main">
+			<div class="advercio-card__head">
+				<h2><?php esc_html_e( 'Featured articles', 'advercio-news-core' ); ?></h2>
+				<span class="advercio-muted"><?php esc_html_e( 'Drag to reorder. Expired or disabled articles are kept but not shown.', 'advercio-news-core' ); ?></span>
 			</div>
 
 			<?php if ( empty( $featured ) ) : ?>
-				<div class="vsk-empty">
+				<div class="advercio-empty">
 					<span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
-					<h3><?php esc_html_e( 'No featured articles', 'vsk-news-core' ); ?></h3>
-					<p><?php esc_html_e( 'Search for articles on the right and add them here.', 'vsk-news-core' ); ?></p>
+					<h3><?php esc_html_e( 'No featured articles', 'advercio-news-core' ); ?></h3>
+					<p><?php esc_html_e( 'Search for articles on the right and add them here.', 'advercio-news-core' ); ?></p>
 				</div>
 			<?php else : ?>
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-					<input type="hidden" name="action" value="vsk_featured_update" />
-					<input type="hidden" name="order" value="" class="vsk-order-field" />
-					<?php wp_nonce_field( 'vsk_featured_update' ); ?>
-					<table class="vsk-table" id="vsk-featured-table" data-sortable="featured">
+					<input type="hidden" name="action" value="advercio_featured_update" />
+					<input type="hidden" name="order" value="" class="advercio-order-field" />
+					<?php wp_nonce_field( 'advercio_featured_update' ); ?>
+					<table class="advercio-table" id="advercio-featured-table" data-sortable="featured">
 						<thead>
 							<tr>
-								<th class="vsk-col-handle"><span class="screen-reader-text"><?php esc_html_e( 'Order', 'vsk-news-core' ); ?></span></th>
-								<th><?php esc_html_e( 'Article', 'vsk-news-core' ); ?></th>
-								<th><?php esc_html_e( 'Expires', 'vsk-news-core' ); ?></th>
-								<th><?php esc_html_e( 'Status', 'vsk-news-core' ); ?></th>
-								<th class="vsk-col-actions"><?php esc_html_e( 'Actions', 'vsk-news-core' ); ?></th>
+								<th class="advercio-col-handle"><span class="screen-reader-text"><?php esc_html_e( 'Order', 'advercio-news-core' ); ?></span></th>
+								<th><?php esc_html_e( 'Article', 'advercio-news-core' ); ?></th>
+								<th><?php esc_html_e( 'Expires', 'advercio-news-core' ); ?></th>
+								<th><?php esc_html_e( 'Status', 'advercio-news-core' ); ?></th>
+								<th class="advercio-col-actions"><?php esc_html_e( 'Actions', 'advercio-news-core' ); ?></th>
 							</tr>
 						</thead>
 						<tbody>
-						<?php foreach ( $featured as $vsk_post ) : ?>
+						<?php foreach ( $featured as $advercio_post ) : ?>
 							<?php
-							$vsk_status = Featured_News::status( $vsk_post->ID );
-							$vsk_expiry = (int) get_post_meta( $vsk_post->ID, Featured_News::META_EXPIRY, true );
-							if ( 'disabled' === $vsk_status ) {
-								$vsk_state = array( 'disabled', __( 'Disabled', 'vsk-news-core' ) );
-							} elseif ( $vsk_expiry && $vsk_expiry <= $now ) {
-								$vsk_state = array( 'expired', __( 'Expired', 'vsk-news-core' ) );
-							} elseif ( 'publish' !== $vsk_post->post_status ) {
-								$vsk_state = array( 'scheduled', __( 'Not published', 'vsk-news-core' ) );
+							$advercio_status = Featured_News::status( $advercio_post->ID );
+							$advercio_expiry = (int) get_post_meta( $advercio_post->ID, Featured_News::META_EXPIRY, true );
+							if ( 'disabled' === $advercio_status ) {
+								$advercio_state = array( 'disabled', __( 'Disabled', 'advercio-news-core' ) );
+							} elseif ( $advercio_expiry && $advercio_expiry <= $now ) {
+								$advercio_state = array( 'expired', __( 'Expired', 'advercio-news-core' ) );
+							} elseif ( 'publish' !== $advercio_post->post_status ) {
+								$advercio_state = array( 'scheduled', __( 'Not published', 'advercio-news-core' ) );
 							} else {
-								$vsk_state = array( 'active', __( 'Live', 'vsk-news-core' ) );
+								$advercio_state = array( 'active', __( 'Live', 'advercio-news-core' ) );
 							}
-							$vsk_toggle = wp_nonce_url(
+							$advercio_toggle = wp_nonce_url(
 								add_query_arg(
 									array(
-										'action'  => 'vsk_featured_toggle',
-										'id'      => $vsk_post->ID,
-										'enabled' => 'disabled' === $vsk_status ? '1' : '0',
+										'action'  => 'advercio_featured_toggle',
+										'id'      => $advercio_post->ID,
+										'enabled' => 'disabled' === $advercio_status ? '1' : '0',
 									),
 									admin_url( 'admin-post.php' )
 								),
-								'vsk_featured_toggle_' . $vsk_post->ID
+								'advercio_featured_toggle_' . $advercio_post->ID
 							);
-							$vsk_remove = wp_nonce_url(
+							$advercio_remove = wp_nonce_url(
 								add_query_arg(
 									array(
-										'action' => 'vsk_featured_remove',
-										'id'     => $vsk_post->ID,
+										'action' => 'advercio_featured_remove',
+										'id'     => $advercio_post->ID,
 									),
 									admin_url( 'admin-post.php' )
 								),
-								'vsk_featured_remove_' . $vsk_post->ID
+								'advercio_featured_remove_' . $advercio_post->ID
 							);
 							?>
-							<tr data-id="<?php echo esc_attr( (string) $vsk_post->ID ); ?>">
-								<td class="vsk-col-handle"><span class="vsk-handle dashicons dashicons-menu" aria-hidden="true"></span></td>
-								<td class="vsk-article-cell">
-									<?php if ( has_post_thumbnail( $vsk_post ) ) : ?>
-										<?php echo get_the_post_thumbnail( $vsk_post, array( 56, 56 ), array( 'class' => 'vsk-thumb' ) ); ?>
+							<tr data-id="<?php echo esc_attr( (string) $advercio_post->ID ); ?>">
+								<td class="advercio-col-handle"><span class="advercio-handle dashicons dashicons-menu" aria-hidden="true"></span></td>
+								<td class="advercio-article-cell">
+									<?php if ( has_post_thumbnail( $advercio_post ) ) : ?>
+										<?php echo get_the_post_thumbnail( $advercio_post, array( 56, 56 ), array( 'class' => 'advercio-thumb' ) ); ?>
 									<?php endif; ?>
 									<div>
-										<a class="vsk-row-title" href="<?php echo esc_url( (string) get_edit_post_link( $vsk_post ) ); ?>"><?php echo esc_html( get_the_title( $vsk_post ) ); ?></a>
-										<div class="vsk-muted">
-											<?php echo wp_kses_post( News_Labels::badge_html( $vsk_post->ID ) ); ?>
-											<?php echo esc_html( get_the_date( '', $vsk_post ) ); ?>
-											· <a href="<?php echo esc_url( (string) get_permalink( $vsk_post ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Preview', 'vsk-news-core' ); ?></a>
+										<a class="advercio-row-title" href="<?php echo esc_url( (string) get_edit_post_link( $advercio_post ) ); ?>"><?php echo esc_html( get_the_title( $advercio_post ) ); ?></a>
+										<div class="advercio-muted">
+											<?php echo wp_kses_post( News_Labels::badge_html( $advercio_post->ID ) ); ?>
+											<?php echo esc_html( get_the_date( '', $advercio_post ) ); ?>
+											· <a href="<?php echo esc_url( (string) get_permalink( $advercio_post ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Preview', 'advercio-news-core' ); ?></a>
 										</div>
 									</div>
 								</td>
 								<td>
-									<label class="screen-reader-text" for="vsk-exp-<?php echo esc_attr( (string) $vsk_post->ID ); ?>"><?php esc_html_e( 'Expiry date', 'vsk-news-core' ); ?></label>
-									<input type="datetime-local" id="vsk-exp-<?php echo esc_attr( (string) $vsk_post->ID ); ?>" name="expiry[<?php echo esc_attr( (string) $vsk_post->ID ); ?>]" value="<?php echo esc_attr( Breaking_News::format_local_datetime( $vsk_expiry ) ); ?>" />
+									<label class="screen-reader-text" for="advercio-exp-<?php echo esc_attr( (string) $advercio_post->ID ); ?>"><?php esc_html_e( 'Expiry date', 'advercio-news-core' ); ?></label>
+									<input type="datetime-local" id="advercio-exp-<?php echo esc_attr( (string) $advercio_post->ID ); ?>" name="expiry[<?php echo esc_attr( (string) $advercio_post->ID ); ?>]" value="<?php echo esc_attr( Breaking_News::format_local_datetime( $advercio_expiry ) ); ?>" />
 								</td>
-								<td><span class="vsk-status vsk-status--<?php echo esc_attr( $vsk_state[0] ); ?>"><?php echo esc_html( $vsk_state[1] ); ?></span></td>
-								<td class="vsk-col-actions">
-									<a class="vsk-btn vsk-btn--small" href="<?php echo esc_url( $vsk_toggle ); ?>"><?php echo esc_html( 'disabled' === $vsk_status ? __( 'Enable', 'vsk-news-core' ) : __( 'Disable', 'vsk-news-core' ) ); ?></a>
-									<a class="vsk-btn vsk-btn--small vsk-btn--danger" href="<?php echo esc_url( $vsk_remove ); ?>" data-vsk-confirm="<?php esc_attr_e( 'Remove this article from featured news? The article itself is not deleted.', 'vsk-news-core' ); ?>"><?php esc_html_e( 'Remove', 'vsk-news-core' ); ?></a>
+								<td><span class="advercio-status advercio-status--<?php echo esc_attr( $advercio_state[0] ); ?>"><?php echo esc_html( $advercio_state[1] ); ?></span></td>
+								<td class="advercio-col-actions">
+									<a class="advercio-btn advercio-btn--small" href="<?php echo esc_url( $advercio_toggle ); ?>"><?php echo esc_html( 'disabled' === $advercio_status ? __( 'Enable', 'advercio-news-core' ) : __( 'Disable', 'advercio-news-core' ) ); ?></a>
+									<a class="advercio-btn advercio-btn--small advercio-btn--danger" href="<?php echo esc_url( $advercio_remove ); ?>" data-advercio-confirm="<?php esc_attr_e( 'Remove this article from featured news? The article itself is not deleted.', 'advercio-news-core' ); ?>"><?php esc_html_e( 'Remove', 'advercio-news-core' ); ?></a>
 								</td>
 							</tr>
 						<?php endforeach; ?>
 						</tbody>
 					</table>
-					<p class="vsk-sort-status vsk-muted" aria-live="polite"></p>
-					<div class="vsk-form__actions">
-						<button type="submit" class="vsk-btn vsk-btn--primary"><?php esc_html_e( 'Save expiry dates', 'vsk-news-core' ); ?></button>
+					<p class="advercio-sort-status advercio-muted" aria-live="polite"></p>
+					<div class="advercio-form__actions">
+						<button type="submit" class="advercio-btn advercio-btn--primary"><?php esc_html_e( 'Save expiry dates', 'advercio-news-core' ); ?></button>
 					</div>
 				</form>
 			<?php endif; ?>
 		</section>
 
-		<aside class="vsk-card vsk-columns__side">
-			<div class="vsk-card__head"><h2><?php esc_html_e( 'Add articles', 'vsk-news-core' ); ?></h2></div>
-			<form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>" class="vsk-inline-form">
+		<aside class="advercio-card advercio-columns__side">
+			<div class="advercio-card__head"><h2><?php esc_html_e( 'Add articles', 'advercio-news-core' ); ?></h2></div>
+			<form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>" class="advercio-inline-form">
 				<input type="hidden" name="page" value="<?php echo esc_attr( Featured_News::PAGE ); ?>" />
-				<label class="screen-reader-text" for="vsk-search"><?php esc_html_e( 'Search articles', 'vsk-news-core' ); ?></label>
-				<input type="search" id="vsk-search" name="vsk_search" value="<?php echo esc_attr( $search ); ?>" placeholder="<?php esc_attr_e( 'Search articles…', 'vsk-news-core' ); ?>" />
-				<button type="submit" class="vsk-btn"><?php esc_html_e( 'Search', 'vsk-news-core' ); ?></button>
+				<label class="screen-reader-text" for="advercio-search"><?php esc_html_e( 'Search articles', 'advercio-news-core' ); ?></label>
+				<input type="search" id="advercio-search" name="advercio_search" value="<?php echo esc_attr( $search ); ?>" placeholder="<?php esc_attr_e( 'Search articles…', 'advercio-news-core' ); ?>" />
+				<button type="submit" class="advercio-btn"><?php esc_html_e( 'Search', 'advercio-news-core' ); ?></button>
 			</form>
 
 			<?php if ( '' !== $search ) : ?>
 				<?php if ( empty( $results ) ) : ?>
-					<p class="vsk-muted"><?php esc_html_e( 'No articles match your search.', 'vsk-news-core' ); ?></p>
+					<p class="advercio-muted"><?php esc_html_e( 'No articles match your search.', 'advercio-news-core' ); ?></p>
 				<?php else : ?>
 					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-						<input type="hidden" name="action" value="vsk_featured_add" />
-						<?php wp_nonce_field( 'vsk_featured_add' ); ?>
-						<ul class="vsk-checklist">
-							<?php foreach ( $results as $vsk_post ) : ?>
-								<?php $vsk_already = '' !== Featured_News::status( $vsk_post->ID ); ?>
+						<input type="hidden" name="action" value="advercio_featured_add" />
+						<?php wp_nonce_field( 'advercio_featured_add' ); ?>
+						<ul class="advercio-checklist">
+							<?php foreach ( $results as $advercio_post ) : ?>
+								<?php $advercio_already = '' !== Featured_News::status( $advercio_post->ID ); ?>
 								<li>
 									<label>
-										<input type="checkbox" name="post_ids[]" value="<?php echo esc_attr( (string) $vsk_post->ID ); ?>" <?php disabled( $vsk_already ); ?> />
-										<?php echo esc_html( get_the_title( $vsk_post ) ); ?>
-										<span class="vsk-muted"><?php echo esc_html( get_the_date( '', $vsk_post ) ); ?><?php echo $vsk_already ? ' · ' . esc_html__( 'already featured', 'vsk-news-core' ) : ''; ?></span>
+										<input type="checkbox" name="post_ids[]" value="<?php echo esc_attr( (string) $advercio_post->ID ); ?>" <?php disabled( $advercio_already ); ?> />
+										<?php echo esc_html( get_the_title( $advercio_post ) ); ?>
+										<span class="advercio-muted"><?php echo esc_html( get_the_date( '', $advercio_post ) ); ?><?php echo $advercio_already ? ' · ' . esc_html__( 'already featured', 'advercio-news-core' ) : ''; ?></span>
 									</label>
 								</li>
 							<?php endforeach; ?>
 						</ul>
-						<button type="submit" class="vsk-btn vsk-btn--primary"><?php esc_html_e( 'Add selected', 'vsk-news-core' ); ?></button>
+						<button type="submit" class="advercio-btn advercio-btn--primary"><?php esc_html_e( 'Add selected', 'advercio-news-core' ); ?></button>
 					</form>
 				<?php endif; ?>
 			<?php else : ?>
-				<p class="vsk-muted"><?php esc_html_e( 'Search by title or content, select one or more articles, then click "Add selected".', 'vsk-news-core' ); ?></p>
+				<p class="advercio-muted"><?php esc_html_e( 'Search by title or content, select one or more articles, then click "Add selected".', 'advercio-news-core' ); ?></p>
 			<?php endif; ?>
 		</aside>
 	</div>

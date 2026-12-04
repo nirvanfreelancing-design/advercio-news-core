@@ -2,15 +2,15 @@
 /**
  * Article metadata tests.
  *
- * @package VSK\NewsCore\Tests
+ * @package Advercio\NewsCore\Tests
  */
 
-namespace VSK\NewsCore\Tests\Unit;
+namespace Advercio\NewsCore\Tests\Unit;
 
-use VSK\NewsCore\Article_Meta;
+use Advercio\NewsCore\Article_Meta;
 
 /**
- * @covers \VSK\NewsCore\Article_Meta
+ * @covers \Advercio\NewsCore\Article_Meta
  */
 class ArticleMetaTest extends TestCase {
 
@@ -45,7 +45,7 @@ class ArticleMetaTest extends TestCase {
 
 	public function test_text_fields_use_protected_meta_keys() {
 		foreach ( array_keys( Article_Meta::text_fields() ) as $key ) {
-			$this->assertStringStartsWith( '_vsk_', $key, 'Meta keys must be protected (leading underscore).' );
+			$this->assertStringStartsWith( '_advercio_', $key, 'Meta keys must be protected (leading underscore).' );
 		}
 	}
 }

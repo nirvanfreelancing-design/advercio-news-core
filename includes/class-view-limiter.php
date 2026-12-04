@@ -6,10 +6,10 @@
  * no database writes). Falls back to transients otherwise, which write to
  * wp_options; see docs/VIEW-TRACKING.md for the trade-offs.
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  */
 
-namespace VSK\NewsCore;
+namespace Advercio\NewsCore;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,7 +21,7 @@ class View_Limiter {
 	/**
 	 * Cache group.
 	 */
-	const GROUP = 'vsk_news_core_views';
+	const GROUP = 'advercio_news_core_views';
 
 	/**
 	 * Anonymous, non-reversible visitor fingerprint.
@@ -52,7 +52,7 @@ class View_Limiter {
 		if ( wp_using_ext_object_cache() ) {
 			return (bool) wp_cache_add( $key, 1, self::GROUP, $ttl );
 		}
-		$transient = 'vsknc_s_' . $key;
+		$transient = 'advnc_s_' . $key;
 		if ( false !== get_transient( $transient ) ) {
 			return false;
 		}
@@ -74,7 +74,7 @@ class View_Limiter {
 			$count = wp_cache_incr( $key, 1, self::GROUP );
 			return false !== $count && (int) $count <= $limit;
 		}
-		$transient = 'vsknc_r_' . $key;
+		$transient = 'advnc_r_' . $key;
 		$count     = (int) get_transient( $transient );
 		if ( $count >= $limit ) {
 			return false;

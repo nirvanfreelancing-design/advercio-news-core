@@ -3,19 +3,19 @@
  * Public template tags for themes (including the future VSK Awadh theme).
  *
  * Every function is guarded with function_exists() checks by callers being
- * recommended: `if ( function_exists( 'vsk_news_core_get_meta' ) ) { ... }`
+ * recommended: `if ( function_exists( 'advercio_news_core_get_meta' ) ) { ... }`
  * so the theme keeps working when the plugin is inactive.
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  */
 
 defined( 'ABSPATH' ) || exit;
 
-use VSK\NewsCore\Article_Meta;
-use VSK\NewsCore\Featured_News;
-use VSK\NewsCore\News_Labels;
-use VSK\NewsCore\Renderer;
-use VSK\NewsCore\Trending_News;
+use Advercio\NewsCore\Article_Meta;
+use Advercio\NewsCore\Featured_News;
+use Advercio\NewsCore\News_Labels;
+use Advercio\NewsCore\Renderer;
+use Advercio\NewsCore\Trending_News;
 
 /**
  * Get an article meta value.
@@ -23,11 +23,11 @@ use VSK\NewsCore\Trending_News;
  * Supported keys: subtitle, reporter, editor, image_caption, image_credit,
  * update_note, reading_time, priority.
  *
- * @param string           $key  Key without the "_vsk_" prefix.
+ * @param string           $key  Key without the "_advercio_" prefix.
  * @param int|WP_Post|null $post Post (default: current).
  * @return string|int Empty string when unknown or not set.
  */
-function vsk_news_core_get_meta( $key, $post = null ) {
+function advercio_news_core_get_meta( $key, $post = null ) {
 	$post = get_post( $post );
 	if ( ! $post ) {
 		return '';
@@ -36,10 +36,10 @@ function vsk_news_core_get_meta( $key, $post = null ) {
 		return Article_Meta::reading_time( $post->ID );
 	}
 	if ( 'priority' === $key ) {
-		return Article_Meta::sanitize_priority( get_post_meta( $post->ID, '_vsk_priority', true ) );
+		return Article_Meta::sanitize_priority( get_post_meta( $post->ID, '_advercio_priority', true ) );
 	}
 	$allowed = array_keys( Article_Meta::text_fields() );
-	$meta    = '_vsk_' . sanitize_key( $key );
+	$meta    = '_advercio_' . sanitize_key( $key );
 	return in_array( $meta, $allowed, true ) ? (string) get_post_meta( $post->ID, $meta, true ) : '';
 }
 
@@ -49,8 +49,8 @@ function vsk_news_core_get_meta( $key, $post = null ) {
  * @param int|WP_Post|null $post Post.
  * @return int
  */
-function vsk_news_core_reading_time( $post = null ) {
-	return (int) vsk_news_core_get_meta( 'reading_time', $post );
+function advercio_news_core_reading_time( $post = null ) {
+	return (int) advercio_news_core_get_meta( 'reading_time', $post );
 }
 
 /**
@@ -59,7 +59,7 @@ function vsk_news_core_reading_time( $post = null ) {
  * @param int|WP_Post|null $post Post.
  * @return int
  */
-function vsk_news_core_get_views( $post = null ) {
+function advercio_news_core_get_views( $post = null ) {
 	$post = get_post( $post );
 	return $post ? Trending_News::get_views( $post->ID ) : 0;
 }
@@ -70,7 +70,7 @@ function vsk_news_core_get_views( $post = null ) {
  * @param int|WP_Post|null $post Post.
  * @return WP_Term|null
  */
-function vsk_news_core_get_label( $post = null ) {
+function advercio_news_core_get_label( $post = null ) {
 	$post = get_post( $post );
 	return $post ? News_Labels::get_post_label( $post->ID ) : null;
 }
@@ -81,7 +81,7 @@ function vsk_news_core_get_label( $post = null ) {
  * @param int|WP_Post|null $post Post.
  * @return string
  */
-function vsk_news_core_label_badge( $post = null ) {
+function advercio_news_core_label_badge( $post = null ) {
 	$post = get_post( $post );
 	return $post ? News_Labels::badge_html( $post->ID ) : '';
 }
@@ -92,7 +92,7 @@ function vsk_news_core_label_badge( $post = null ) {
  * @param int|WP_Post|null $post Post.
  * @return bool
  */
-function vsk_news_core_is_featured( $post = null ) {
+function advercio_news_core_is_featured( $post = null ) {
 	$post = get_post( $post );
 	if ( ! $post ) {
 		return false;
@@ -106,9 +106,9 @@ function vsk_news_core_is_featured( $post = null ) {
  * @param int|WP_Post|null $post Post.
  * @return bool
  */
-function vsk_news_core_is_breaking( $post = null ) {
+function advercio_news_core_is_breaking( $post = null ) {
 	$post = get_post( $post );
-	return $post ? (bool) get_post_meta( $post->ID, '_vsk_breaking', true ) : false;
+	return $post ? (bool) get_post_meta( $post->ID, '_advercio_breaking', true ) : false;
 }
 
 /**
@@ -117,6 +117,6 @@ function vsk_news_core_is_breaking( $post = null ) {
  * @param array<string, mixed> $args Same keys as the block attributes.
  * @return void
  */
-function vsk_news_core_breaking_ticker( $args = array() ) {
+function advercio_news_core_breaking_ticker( $args = array() ) {
 	echo Renderer::breaking_news( (array) $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the renderer.
 }

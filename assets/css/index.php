@@ -2,5 +2,5 @@
 /**
  * Silence is golden.
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  */

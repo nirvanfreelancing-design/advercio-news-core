@@ -2,14 +2,14 @@
 /**
  * Breaking news manager.
  *
- * Headlines are stored as a private custom post type (vsk_breaking) so they
+ * Headlines are stored as a private custom post type (advercio_breaking) so they
  * benefit from native WordPress storage, revisions-free CRUD and export.
  * Priority = menu_order (lower is shown first).
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  */
 
-namespace VSK\NewsCore;
+namespace Advercio\NewsCore;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,27 +21,27 @@ class Breaking_News {
 	/**
 	 * Post type slug.
 	 */
-	const POST_TYPE = 'vsk_breaking';
+	const POST_TYPE = 'advercio_breaking';
 
 	/**
 	 * Admin page slug.
 	 */
-	const PAGE = 'vsk-news-breaking';
+	const PAGE = 'advercio-news-breaking';
 
 	/**
 	 * Cache key for enabled items.
 	 */
-	const CACHE_KEY = 'vsk_news_core_breaking_items';
+	const CACHE_KEY = 'advercio_news_core_breaking_items';
 
 	/**
 	 * Meta keys.
 	 */
-	const META_URL     = '_vsk_bn_url';
-	const META_POST    = '_vsk_bn_post_id';
-	const META_START   = '_vsk_bn_start';
-	const META_END     = '_vsk_bn_end';
-	const META_ENABLED = '_vsk_bn_enabled';
-	const META_SOURCE  = '_vsk_bn_source_post'; // Set when created from an article's "Breaking" checkbox.
+	const META_URL     = '_advercio_bn_url';
+	const META_POST    = '_advercio_bn_post_id';
+	const META_START   = '_advercio_bn_start';
+	const META_END     = '_advercio_bn_end';
+	const META_ENABLED = '_advercio_bn_enabled';
+	const META_SOURCE  = '_advercio_bn_source_post'; // Set when created from an article's "Breaking" checkbox.
 
 	/**
 	 * Maximum headline length.
@@ -55,9 +55,9 @@ class Breaking_News {
 	 */
 	public function register() {
 		add_action( 'init', array( $this, 'register_post_type' ), 5 );
-		add_action( 'admin_post_vsk_bn_save', array( $this, 'handle_save' ) );
-		add_action( 'admin_post_vsk_bn_delete', array( $this, 'handle_delete' ) );
-		add_action( 'admin_post_vsk_bn_toggle', array( $this, 'handle_toggle' ) );
+		add_action( 'admin_post_advercio_bn_save', array( $this, 'handle_save' ) );
+		add_action( 'admin_post_advercio_bn_delete', array( $this, 'handle_delete' ) );
+		add_action( 'admin_post_advercio_bn_toggle', array( $this, 'handle_toggle' ) );
 		add_action( 'before_delete_post', array( $this, 'on_post_deleted' ) );
 		add_action( 'transition_post_status', array( $this, 'on_status_change' ), 10, 3 );
 	}
@@ -72,8 +72,8 @@ class Breaking_News {
 			self::POST_TYPE,
 			array(
 				'labels'              => array(
-					'name'          => __( 'Breaking News', 'vsk-news-core' ),
-					'singular_name' => __( 'Breaking News Item', 'vsk-news-core' ),
+					'name'          => __( 'Breaking News', 'advercio-news-core' ),
+					'singular_name' => __( 'Breaking News Item', 'advercio-news-core' ),
 				),
 				'public'              => false,
 				'show_ui'             => false,
@@ -96,7 +96,7 @@ class Breaking_News {
 	 */
 	public static function flush_cache() {
 		delete_transient( self::CACHE_KEY );
-		do_action( 'vsk_news_core_breaking_changed' );
+		do_action( 'advercio_news_core_breaking_changed' );
 	}
 
 	/**
@@ -228,7 +228,7 @@ class Breaking_News {
 		 * @param array $out   Items.
 		 * @param int   $limit Limit.
 		 */
-		return (array) apply_filters( 'vsk_news_core_breaking_items', $out, $limit );
+		return (array) apply_filters( 'advercio_news_core_breaking_items', $out, $limit );
 	}
 
 	/**
@@ -263,26 +263,26 @@ class Breaking_News {
 		$headline = isset( $data['headline'] ) && is_scalar( $data['headline'] ) ? sanitize_text_field( (string) $data['headline'] ) : '';
 		$headline = function_exists( 'mb_substr' ) ? mb_substr( $headline, 0, self::MAX_HEADLINE ) : substr( $headline, 0, self::MAX_HEADLINE );
 		if ( '' === $headline ) {
-			return new \WP_Error( 'vsk_bn_headline', __( 'Please enter a headline.', 'vsk-news-core' ) );
+			return new \WP_Error( 'advercio_bn_headline', __( 'Please enter a headline.', 'advercio-news-core' ) );
 		}
 
 		$post_id = isset( $data['post_id'] ) ? absint( $data['post_id'] ) : 0;
 		if ( $post_id && 'post' !== get_post_type( $post_id ) ) {
-			return new \WP_Error( 'vsk_bn_post', __( 'The linked article does not exist.', 'vsk-news-core' ) );
+			return new \WP_Error( 'advercio_bn_post', __( 'The linked article does not exist.', 'advercio-news-core' ) );
 		}
 
 		$url = '';
 		if ( ! empty( $data['url'] ) && is_string( $data['url'] ) ) {
 			$url = esc_url_raw( trim( $data['url'] ), array( 'http', 'https' ) );
 			if ( '' === $url ) {
-				return new \WP_Error( 'vsk_bn_url', __( 'The external URL is not valid. Use an http:// or https:// address.', 'vsk-news-core' ) );
+				return new \WP_Error( 'advercio_bn_url', __( 'The external URL is not valid. Use an http:// or https:// address.', 'advercio-news-core' ) );
 			}
 		}
 
 		$start = isset( $data['start'] ) ? self::parse_local_datetime( $data['start'] ) : 0;
 		$end   = isset( $data['end'] ) ? self::parse_local_datetime( $data['end'] ) : 0;
 		if ( $start && $end && $end <= $start ) {
-			return new \WP_Error( 'vsk_bn_dates', __( 'The end date must be after the start date.', 'vsk-news-core' ) );
+			return new \WP_Error( 'advercio_bn_dates', __( 'The end date must be after the start date.', 'advercio-news-core' ) );
 		}
 
 		return array(
@@ -339,7 +339,7 @@ class Breaking_News {
 		);
 		if ( $id ) {
 			if ( self::POST_TYPE !== get_post_type( $id ) ) {
-				return new \WP_Error( 'vsk_bn_missing', __( 'Breaking news item not found.', 'vsk-news-core' ) );
+				return new \WP_Error( 'advercio_bn_missing', __( 'Breaking news item not found.', 'advercio-news-core' ) );
 			}
 			$postarr['ID'] = (int) $id;
 			$result        = wp_update_post( wp_slash( $postarr ), true );
@@ -372,7 +372,7 @@ class Breaking_News {
 		$source = (int) get_post_meta( $id, self::META_SOURCE, true );
 		$result = (bool) wp_delete_post( (int) $id, true );
 		if ( $source ) {
-			update_post_meta( $source, '_vsk_breaking', 0 );
+			update_post_meta( $source, '_advercio_breaking', 0 );
 		}
 		self::flush_cache();
 		return $result;
@@ -392,7 +392,7 @@ class Breaking_News {
 		update_post_meta( (int) $id, self::META_ENABLED, $enabled ? '1' : '0' );
 		$source = (int) get_post_meta( $id, self::META_SOURCE, true );
 		if ( $source ) {
-			update_post_meta( $source, '_vsk_breaking', $enabled ? 1 : 0 );
+			update_post_meta( $source, '_advercio_breaking', $enabled ? 1 : 0 );
 		}
 		self::flush_cache();
 		return true;
@@ -516,8 +516,8 @@ class Breaking_News {
 		$url = add_query_arg(
 			array_merge(
 				array(
-					'page'       => self::PAGE,
-					'vsk_notice' => $notice,
+					'page'            => self::PAGE,
+					'advercio_notice' => $notice,
 				),
 				$args
 			),
@@ -535,7 +535,7 @@ class Breaking_News {
 	 */
 	private function guard( $action ) {
 		if ( ! current_user_can( Plugin::editor_capability() ) ) {
-			wp_die( esc_html__( 'You are not allowed to manage breaking news.', 'vsk-news-core' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to manage breaking news.', 'advercio-news-core' ), 403 );
 		}
 		check_admin_referer( $action );
 	}
@@ -547,7 +547,7 @@ class Breaking_News {
 	 * @return void
 	 */
 	public function handle_save() {
-		$this->guard( 'vsk_bn_save' );
+		$this->guard( 'advercio_bn_save' );
 		$id   = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
 		$data = array();
 		foreach ( array( 'headline', 'post_id', 'url', 'start', 'end', 'enabled', 'priority' ) as $key ) {
@@ -558,7 +558,7 @@ class Breaking_News {
 		}
 		$item = self::sanitize_item( $data );
 		if ( is_wp_error( $item ) ) {
-			set_transient( 'vsk_bn_error_' . get_current_user_id(), $item->get_error_message(), 60 );
+			set_transient( 'advercio_bn_error_' . get_current_user_id(), $item->get_error_message(), 60 );
 			$this->redirect(
 				'error',
 				$id ? array(
@@ -573,7 +573,7 @@ class Breaking_News {
 		}
 		$result = self::save_item( $item, $id );
 		if ( is_wp_error( $result ) ) {
-			set_transient( 'vsk_bn_error_' . get_current_user_id(), $result->get_error_message(), 60 );
+			set_transient( 'advercio_bn_error_' . get_current_user_id(), $result->get_error_message(), 60 );
 			$this->redirect( 'error' );
 		}
 		$this->redirect( $id ? 'updated' : 'created' );
@@ -586,7 +586,7 @@ class Breaking_News {
 	 */
 	public function handle_delete() {
 		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
-		$this->guard( 'vsk_bn_delete_' . $id );
+		$this->guard( 'advercio_bn_delete_' . $id );
 		$this->redirect( self::delete_item( $id ) ? 'deleted' : 'error' );
 	}
 
@@ -597,7 +597,7 @@ class Breaking_News {
 	 */
 	public function handle_toggle() {
 		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
-		$this->guard( 'vsk_bn_toggle_' . $id );
+		$this->guard( 'advercio_bn_toggle_' . $id );
 		$enabled = isset( $_GET['enabled'] ) && '1' === $_GET['enabled'];
 		$this->redirect( self::set_enabled( $id, $enabled ) ? ( $enabled ? 'enabled' : 'disabled' ) : 'error' );
 	}
@@ -610,15 +610,15 @@ class Breaking_News {
 	 */
 	public function render_page() {
 		if ( ! current_user_can( Plugin::editor_capability() ) ) {
-			wp_die( esc_html__( 'You are not allowed to manage breaking news.', 'vsk-news-core' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to manage breaking news.', 'advercio-news-core' ), 403 );
 		}
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only view state.
 		$action = isset( $_GET['action'] ) ? sanitize_key( $_GET['action'] ) : '';
 		$id     = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
 		// phpcs:enable
-		$error = get_transient( 'vsk_bn_error_' . get_current_user_id() );
+		$error = get_transient( 'advercio_bn_error_' . get_current_user_id() );
 		if ( $error ) {
-			delete_transient( 'vsk_bn_error_' . get_current_user_id() );
+			delete_transient( 'advercio_bn_error_' . get_current_user_id() );
 		}
 
 		if ( 'new' === $action || ( 'edit' === $action && $id ) ) {
@@ -626,16 +626,16 @@ class Breaking_News {
 			if ( $id ) {
 				$post = get_post( $id );
 				if ( ! $post || self::POST_TYPE !== $post->post_type ) {
-					wp_die( esc_html__( 'Breaking news item not found.', 'vsk-news-core' ), 404 );
+					wp_die( esc_html__( 'Breaking news item not found.', 'advercio-news-core' ), 404 );
 				}
 				$item = self::to_item( $post );
 			}
-			include VSK_NEWS_CORE_PATH . 'admin/views/breaking-form.php';
+			include ADVERCIO_NEWS_CORE_PATH . 'admin/views/breaking-form.php';
 			return;
 		}
 
 		$items = self::all_items();
 		$now   = time();
-		include VSK_NEWS_CORE_PATH . 'admin/views/breaking-list.php';
+		include ADVERCIO_NEWS_CORE_PATH . 'admin/views/breaking-list.php';
 	}
 }

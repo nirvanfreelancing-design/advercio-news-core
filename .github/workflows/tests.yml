@@ -23,7 +23,7 @@ jobs:
       - name: Required files exist
         run: |
           set -e
-          for f in vsk-news-core.php uninstall.php readme.txt README.md CHANGELOG.md CONTRIBUTING.md \
+          for f in advercio-news-core.php uninstall.php readme.txt README.md CHANGELOG.md CONTRIBUTING.md \
                    composer.json composer.lock phpunit.xml.dist phpcs.xml.dist .distignore \
                    includes/class-plugin.php includes/class-installer.php includes/class-admin.php \
                    includes/class-dashboard.php includes/class-breaking-news.php includes/class-featured-news.php \
@@ -94,10 +94,10 @@ jobs:
       - run: bin/build-zip.sh
       - name: Package loads without dev dependencies
         run: |
-          php -l build/vsk-news-core/vsk-news-core.php
-          php -r 'require "build/vsk-news-core/vendor/autoload.php"; exit(class_exists("YahnisElsts\\PluginUpdateChecker\\v5\\PucFactory") ? 0 : 1);'
+          php -l build/advercio-news-core/advercio-news-core.php
+          php -r 'require "build/advercio-news-core/vendor/autoload.php"; exit(class_exists("YahnisElsts\\PluginUpdateChecker\\v5\\PucFactory") ? 0 : 1);'
       - uses: actions/upload-artifact@v4
         with:
-          name: vsk-news-core-zip
-          path: build/vsk-news-core.zip
+          name: advercio-news-core-zip
+          path: build/advercio-news-core.zip
           retention-days: 7

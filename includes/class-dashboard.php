@@ -1,11 +1,11 @@
 <?php
 /**
- * VSK News dashboard.
+ * Advercio News dashboard.
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  */
 
-namespace VSK\NewsCore;
+namespace Advercio\NewsCore;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -68,11 +68,11 @@ class Dashboard {
 	 */
 	public function render_page() {
 		if ( ! current_user_can( 'edit_posts' ) ) {
-			wp_die( esc_html__( 'You are not allowed to view this page.', 'vsk-news-core' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to view this page.', 'advercio-news-core' ), 403 );
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only filter.
 		$period = Trending_News::sanitize_period( isset( $_GET['period'] ) ? sanitize_key( wp_unslash( $_GET['period'] ) ) : '' );
 		$data   = self::data( $period );
-		include VSK_NEWS_CORE_PATH . 'admin/views/dashboard.php';
+		include ADVERCIO_NEWS_CORE_PATH . 'admin/views/dashboard.php';
 	}
 }

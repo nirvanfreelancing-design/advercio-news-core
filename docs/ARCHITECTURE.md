@@ -2,7 +2,7 @@
 
 ## Request lifecycle
 
-1. `vsk-news-core.php` defines constants, checks PHP ≥ 7.4, loads `vendor/autoload.php` (if present), the class autoloader and `includes/functions.php`.
+1. `advercio-news-core.php` defines constants, checks PHP ≥ 7.4, loads `vendor/autoload.php` (if present), the class autoloader and `includes/functions.php`.
 2. `plugins_loaded` → `Plugin::instance()` builds every module and calls its `register()`, which only adds hooks.
 3. `init` (priority 1–6): updater, taxonomy, post type and meta registration. Priority 20: block registration and `Installer::maybe_upgrade()`.
 4. Admin-only modules (`Admin`, `Dashboard`) are created only when `is_admin()`.
@@ -23,10 +23,10 @@ Settings are never read before `init`, so translations load correctly.
 | `Trending_News` | class-trending-news.php | View recording, rankings, stats, purge |
 | `View_Limiter` | class-view-limiter.php | Dedupe and rate limiting (object cache or transients) |
 | `Article_Meta` | class-article-meta.php | Post meta registration, meta box, reading time |
-| `News_Labels` | class-news-labels.php | `vsk_label` taxonomy, colours, admin column/filter |
+| `News_Labels` | class-news-labels.php | `advercio_label` taxonomy, colours, admin column/filter |
 | `Renderer` | class-renderer.php | Shared HTML for blocks and shortcodes (all escaping here) |
 | `Blocks` / `Shortcodes` | class-blocks.php / class-shortcodes.php | Thin adapters to `Renderer` |
-| `Rest_Api` | class-rest-api.php | `vsk-news-core/v1` routes |
+| `Rest_Api` | class-rest-api.php | `advercio-news-core/v1` routes |
 | `Cron` | class-cron.php | Daily purge, hourly cache refresh |
 | `Updater` | class-updater.php | Plugin Update Checker wiring |
 
@@ -36,19 +36,19 @@ Native WordPress storage is used wherever it fits. Custom tables are used only f
 
 | Data | Storage | Keys |
 |---|---|---|
-| Breaking headlines | Private post type `vsk_breaking` | `post_title` = headline, `menu_order` = priority; meta `_vsk_bn_url`, `_vsk_bn_post_id`, `_vsk_bn_start`, `_vsk_bn_end` (UTC timestamps), `_vsk_bn_enabled`, `_vsk_bn_source_post` |
-| Featured state | Post meta on the article | `_vsk_featured` (`active`/`disabled`), `_vsk_featured_order`, `_vsk_featured_expiry` |
-| Article metadata | Post meta (REST-registered, protected `_` keys) | `_vsk_subtitle`, `_vsk_reporter`, `_vsk_editor`, `_vsk_image_caption`, `_vsk_image_credit`, `_vsk_update_note`, `_vsk_reading_time`, `_vsk_reading_time_auto`, `_vsk_priority`, `_vsk_breaking` |
-| Editorial labels | Taxonomy `vsk_label` | term meta `vsk_label_color` |
-| Settings | Option `vsk_news_core_settings` (autoloaded array) | sections → fields, see `Settings::schema()` |
-| Schema version | Options `vsk_news_core_db_version`, `vsk_news_core_version` | |
-| Daily views | Table `{prefix}vsk_views_daily` | see below |
-| All-time views | Table `{prefix}vsk_views_total` | see below |
+| Breaking headlines | Private post type `advercio_breaking` | `post_title` = headline, `menu_order` = priority; meta `_advercio_bn_url`, `_advercio_bn_post_id`, `_advercio_bn_start`, `_advercio_bn_end` (UTC timestamps), `_advercio_bn_enabled`, `_advercio_bn_source_post` |
+| Featured state | Post meta on the article | `_advercio_featured` (`active`/`disabled`), `_advercio_featured_order`, `_advercio_featured_expiry` |
+| Article metadata | Post meta (REST-registered, protected `_` keys) | `_advercio_subtitle`, `_advercio_reporter`, `_advercio_editor`, `_advercio_image_caption`, `_advercio_image_credit`, `_advercio_update_note`, `_advercio_reading_time`, `_advercio_reading_time_auto`, `_advercio_priority`, `_advercio_breaking` |
+| Editorial labels | Taxonomy `advercio_label` | term meta `advercio_label_color` |
+| Settings | Option `advercio_news_core_settings` (autoloaded array) | sections → fields, see `Settings::schema()` |
+| Schema version | Options `advercio_news_core_db_version`, `advercio_news_core_version` | |
+| Daily views | Table `{prefix}advercio_views_daily` | see below |
+| All-time views | Table `{prefix}advercio_views_total` | see below |
 
 ### Custom tables
 
 ```sql
-CREATE TABLE {prefix}vsk_views_daily (
+CREATE TABLE {prefix}advercio_views_daily (
   post_id   BIGINT UNSIGNED NOT NULL,
   view_date DATE NOT NULL,                 -- site timezone
   views     INT UNSIGNED NOT NULL DEFAULT 0,
@@ -56,7 +56,7 @@ CREATE TABLE {prefix}vsk_views_daily (
   KEY date_views (view_date, views)        -- period range scans for rankings and stats
 );
 
-CREATE TABLE {prefix}vsk_views_total (
+CREATE TABLE {prefix}advercio_views_total (
   post_id     BIGINT UNSIGNED NOT NULL PRIMARY KEY,
   views       BIGINT UNSIGNED NOT NULL DEFAULT 0,
   last_viewed DATETIME NULL,               -- UTC
@@ -68,7 +68,7 @@ Sizing: about 1,000 articles read per day × 400 days of retention gives roughly
 
 ## Migrations
 
-- `VSK_NEWS_CORE_DB_VERSION` (main file) is the schema version the code expects.
+- `ADVERCIO_NEWS_CORE_DB_VERSION` (main file) is the schema version the code expects.
 - `Installer::maybe_upgrade()` runs on every request at `init:20` (one option read). If the stored version is older, it runs each pending entry of `Installer::migrations()` in order and records progress after each step. A 5-minute transient lock prevents concurrent runs.
 - This also covers updates that do not fire the activation hook (one-click and automatic updates).
 - `dbDelta()` only adds missing tables, columns and indexes. It never drops anything.
@@ -88,7 +88,7 @@ Current migrations:
 | Activate | Create tables, add default settings if absent, schedule cron. |
 | Update (any method) | Migrations run on the next request; nothing is deleted. |
 | Deactivate | Unschedule cron only. All data is kept. |
-| Delete (uninstall) | Unschedule cron. Data is removed **only** if Settings → Database Maintenance → "Delete all VSK News Core data" is enabled. Articles and their content are never deleted; only `_vsk_*` meta, labels, headlines, tables and options are removed. Multisite: applied to each site. |
+| Delete (uninstall) | Unschedule cron. Data is removed **only** if Settings → Database Maintenance → "Delete all Advercio News Core data" is enabled. Articles and their content are never deleted; only `_advercio_*` meta, labels, headlines, tables and options are removed. Multisite: applied to each site. |
 
 These behaviours were verified on WordPress 7.1.5 (SQLite) with `tests/integration/lifecycle.php`. Repeat on MySQL staging (see STAGING-CHECKLIST.md).
 
@@ -97,8 +97,8 @@ These behaviours were verified on WordPress 7.1.5 (SQLite) with `tests/integrati
 | Action | Check |
 |---|---|
 | View dashboard, trending | `edit_posts` |
-| Manage breaking, featured, labels; set featured/breaking on an article | `edit_others_posts` (filter `vsk_news_core_editor_capability`) |
-| Settings, maintenance | `manage_options` (filter `vsk_news_core_admin_capability`) |
+| Manage breaking, featured, labels; set featured/breaking on an article | `edit_others_posts` (filter `advercio_news_core_editor_capability`) |
+| Settings, maintenance | `manage_options` (filter `advercio_news_core_admin_capability`) |
 | Article meta fields | `edit_post` for that article |
 | Admin-post handlers | Capability + `check_admin_referer()` nonce |
 | REST writes | `permission_callback` + cookie nonce (`wp-api-fetch`) |

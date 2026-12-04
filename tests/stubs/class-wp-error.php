@@ -2,7 +2,7 @@
 /**
  * Minimal WP_Error test double.
  *
- * @package VSK\NewsCore\Tests
+ * @package Advercio\NewsCore\Tests
  */
 
 if ( ! class_exists( 'WP_Error' ) ) {

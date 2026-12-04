@@ -9,11 +9,11 @@ if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
 	echo "Tag '$TAG' is not a stable semantic version (vX.Y.Z)." >&2
 	exit 1
 fi
-HEADER="$(grep -m1 -E '^\s*\*\s*Version:' "$ROOT/vsk-news-core.php" | awk '{print $NF}')"
-CONSTANT="$(grep -m1 "VSK_NEWS_CORE_VERSION'," "$ROOT/vsk-news-core.php" | sed -E "s/.*'([0-9.]+)'.*/\1/")"
+HEADER="$(grep -m1 -E '^\s*\*\s*Version:' "$ROOT/advercio-news-core.php" | awk '{print $NF}')"
+CONSTANT="$(grep -m1 "ADVERCIO_NEWS_CORE_VERSION'," "$ROOT/advercio-news-core.php" | sed -E "s/.*'([0-9.]+)'.*/\1/")"
 STABLE="$(grep -m1 '^Stable tag:' "$ROOT/readme.txt" | awk '{print $NF}')"
 fail=0
-for pair in "plugin header:$HEADER" "VSK_NEWS_CORE_VERSION:$CONSTANT" "readme.txt Stable tag:$STABLE"; do
+for pair in "plugin header:$HEADER" "ADVERCIO_NEWS_CORE_VERSION:$CONSTANT" "readme.txt Stable tag:$STABLE"; do
 	name="${pair%%:*}"; value="${pair#*:}"
 	if [ "$value" != "$VERSION" ]; then
 		echo "$name is '$value', expected '$VERSION'" >&2

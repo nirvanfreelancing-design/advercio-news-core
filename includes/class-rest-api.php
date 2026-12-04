@@ -1,6 +1,6 @@
 <?php
 /**
- * REST API endpoints (namespace vsk-news-core/v1).
+ * REST API endpoints (namespace advercio-news-core/v1).
  *
  * Public (read-only / rate-limited):
  *   POST /views/{id}        Count a view (deduplicated + rate limited).
@@ -11,10 +11,10 @@
  *   POST /featured/order    Save featured order.
  *   GET  /posts/search      Article search for admin pickers.
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  */
 
-namespace VSK\NewsCore;
+namespace Advercio\NewsCore;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,7 +26,7 @@ class Rest_Api {
 	/**
 	 * Namespace.
 	 */
-	const NAMESPACE_V1 = 'vsk-news-core/v1';
+	const NAMESPACE_V1 = 'advercio-news-core/v1';
 
 	/**
 	 * Register hooks.

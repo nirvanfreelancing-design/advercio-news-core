@@ -2,10 +2,10 @@
 /**
  * Activation, deactivation, database schema and migrations.
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  */
 
-namespace VSK\NewsCore;
+namespace Advercio\NewsCore;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -23,17 +23,17 @@ final class Installer {
 	/**
 	 * Option storing the installed database schema version.
 	 */
-	const DB_VERSION_OPTION = 'vsk_news_core_db_version';
+	const DB_VERSION_OPTION = 'advercio_news_core_db_version';
 
 	/**
 	 * Option storing the plugin version that last ran migrations.
 	 */
-	const VERSION_OPTION = 'vsk_news_core_version';
+	const VERSION_OPTION = 'advercio_news_core_version';
 
 	/**
 	 * Lock transient preventing concurrent migrations.
 	 */
-	const LOCK = 'vsk_news_core_migrating';
+	const LOCK = 'advercio_news_core_migrating';
 
 	/**
 	 * Default editorial labels (name => colour).
@@ -58,7 +58,7 @@ final class Installer {
 	 */
 	public static function views_daily_table() {
 		global $wpdb;
-		return $wpdb->prefix . 'vsk_views_daily';
+		return $wpdb->prefix . 'advercio_views_daily';
 	}
 
 	/**
@@ -68,7 +68,7 @@ final class Installer {
 	 */
 	public static function views_total_table() {
 		global $wpdb;
-		return $wpdb->prefix . 'vsk_views_total';
+		return $wpdb->prefix . 'advercio_views_total';
 	}
 
 	/**
@@ -108,7 +108,7 @@ final class Installer {
 		}
 
 		$installed = (string) get_option( self::DB_VERSION_OPTION, '0' );
-		if ( version_compare( $installed, VSK_NEWS_CORE_DB_VERSION, '>=' ) ) {
+		if ( version_compare( $installed, ADVERCIO_NEWS_CORE_DB_VERSION, '>=' ) ) {
 			return;
 		}
 		if ( get_transient( self::LOCK ) ) {
@@ -124,7 +124,7 @@ final class Installer {
 			}
 		}
 
-		update_option( self::VERSION_OPTION, VSK_NEWS_CORE_VERSION, true );
+		update_option( self::VERSION_OPTION, ADVERCIO_NEWS_CORE_VERSION, true );
 		Cron::schedule();
 		delete_transient( self::LOCK );
 
@@ -133,7 +133,7 @@ final class Installer {
 		 *
 		 * @param string $installed New schema version.
 		 */
-		do_action( 'vsk_news_core_migrated', $installed );
+		do_action( 'advercio_news_core_migrated', $installed );
 	}
 
 	/**
@@ -142,7 +142,7 @@ final class Installer {
 	 * Rules for future migrations:
 	 * - Never drop tables or columns holding editorial or view data.
 	 * - Make every step idempotent (safe to run twice).
-	 * - Bump VSK_NEWS_CORE_DB_VERSION in vsk-news-core.php to the new key.
+	 * - Bump ADVERCIO_NEWS_CORE_DB_VERSION in advercio-news-core.php to the new key.
 	 *
 	 * @return array<string, callable>
 	 */

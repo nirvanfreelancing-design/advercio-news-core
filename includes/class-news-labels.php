@@ -2,15 +2,15 @@
 /**
  * Editorial labels taxonomy (विशेष समाचार, बड़ी खबर ...).
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  */
 
-namespace VSK\NewsCore;
+namespace Advercio\NewsCore;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Registers the vsk_label taxonomy with a colour term meta field,
+ * Registers the advercio_label taxonomy with a colour term meta field,
  * a Posts list column and a filter dropdown.
  */
 class News_Labels {
@@ -18,12 +18,12 @@ class News_Labels {
 	/**
 	 * Taxonomy slug.
 	 */
-	const TAXONOMY = 'vsk_label';
+	const TAXONOMY = 'advercio_label';
 
 	/**
 	 * Term meta key holding the label colour.
 	 */
-	const COLOR_META = 'vsk_label_color';
+	const COLOR_META = 'advercio_label_color';
 
 	/**
 	 * Fallback label colour.
@@ -63,26 +63,26 @@ class News_Labels {
 			array( 'post' ),
 			array(
 				'labels'             => array(
-					'name'          => __( 'Editorial Labels', 'vsk-news-core' ),
-					'singular_name' => __( 'Editorial Label', 'vsk-news-core' ),
-					'search_items'  => __( 'Search Labels', 'vsk-news-core' ),
-					'all_items'     => __( 'All Labels', 'vsk-news-core' ),
-					'edit_item'     => __( 'Edit Label', 'vsk-news-core' ),
-					'update_item'   => __( 'Update Label', 'vsk-news-core' ),
-					'add_new_item'  => __( 'Add New Label', 'vsk-news-core' ),
-					'new_item_name' => __( 'New Label Name', 'vsk-news-core' ),
-					'menu_name'     => __( 'Editorial Labels', 'vsk-news-core' ),
-					'not_found'     => __( 'No labels found.', 'vsk-news-core' ),
+					'name'          => __( 'Editorial Labels', 'advercio-news-core' ),
+					'singular_name' => __( 'Editorial Label', 'advercio-news-core' ),
+					'search_items'  => __( 'Search Labels', 'advercio-news-core' ),
+					'all_items'     => __( 'All Labels', 'advercio-news-core' ),
+					'edit_item'     => __( 'Edit Label', 'advercio-news-core' ),
+					'update_item'   => __( 'Update Label', 'advercio-news-core' ),
+					'add_new_item'  => __( 'Add New Label', 'advercio-news-core' ),
+					'new_item_name' => __( 'New Label Name', 'advercio-news-core' ),
+					'menu_name'     => __( 'Editorial Labels', 'advercio-news-core' ),
+					'not_found'     => __( 'No labels found.', 'advercio-news-core' ),
 				),
 				'public'             => true,
 				'publicly_queryable' => true,
 				'hierarchical'       => false,
 				'show_ui'            => true,
-				'show_in_menu'       => false, // Linked from the VSK News menu instead.
+				'show_in_menu'       => false, // Linked from the Advercio News menu instead.
 				'show_in_nav_menus'  => true,
 				'show_admin_column'  => false, // Custom coloured column below.
 				'show_in_rest'       => true,
-				'meta_box_cb'        => false, // Assigned through the VSK article meta box (single label).
+				'meta_box_cb'        => false, // Assigned through the Advercio article meta box (single label).
 				'rewrite'            => array( 'slug' => 'label' ),
 				'capabilities'       => array(
 					'manage_terms' => $cap,
@@ -155,7 +155,7 @@ class News_Labels {
 			return '';
 		}
 		return sprintf(
-			'<span class="vsk-label vsk-label--%1$s" style="--vsk-label-color:%2$s">%3$s</span>',
+			'<span class="advercio-label advercio-label--%1$s" style="--advercio-label-color:%2$s">%3$s</span>',
 			esc_attr( $term->slug ),
 			esc_attr( self::color( $term->term_id ) ),
 			esc_html( $term->name )
@@ -168,12 +168,12 @@ class News_Labels {
 	 * @return void
 	 */
 	public function add_color_field() {
-		wp_nonce_field( 'vsk_label_color', 'vsk_label_color_nonce' );
+		wp_nonce_field( 'advercio_label_color', 'advercio_label_color_nonce' );
 		?>
 		<div class="form-field">
-			<label for="vsk-label-color"><?php esc_html_e( 'Label colour', 'vsk-news-core' ); ?></label>
-			<input type="text" id="vsk-label-color" name="vsk_label_color" value="<?php echo esc_attr( self::DEFAULT_COLOR ); ?>" class="vsk-color-picker" data-default-color="<?php echo esc_attr( self::DEFAULT_COLOR ); ?>" />
-			<p><?php esc_html_e( 'Background colour of the label badge.', 'vsk-news-core' ); ?></p>
+			<label for="advercio-label-color"><?php esc_html_e( 'Label colour', 'advercio-news-core' ); ?></label>
+			<input type="text" id="advercio-label-color" name="advercio_label_color" value="<?php echo esc_attr( self::DEFAULT_COLOR ); ?>" class="advercio-color-picker" data-default-color="<?php echo esc_attr( self::DEFAULT_COLOR ); ?>" />
+			<p><?php esc_html_e( 'Background colour of the label badge.', 'advercio-news-core' ); ?></p>
 		</div>
 		<?php
 	}
@@ -186,13 +186,13 @@ class News_Labels {
 	 */
 	public function edit_color_field( $term ) {
 		$color = self::color( $term->term_id );
-		wp_nonce_field( 'vsk_label_color', 'vsk_label_color_nonce' );
+		wp_nonce_field( 'advercio_label_color', 'advercio_label_color_nonce' );
 		?>
 		<tr class="form-field">
-			<th scope="row"><label for="vsk-label-color"><?php esc_html_e( 'Label colour', 'vsk-news-core' ); ?></label></th>
+			<th scope="row"><label for="advercio-label-color"><?php esc_html_e( 'Label colour', 'advercio-news-core' ); ?></label></th>
 			<td>
-				<input type="text" id="vsk-label-color" name="vsk_label_color" value="<?php echo esc_attr( $color ); ?>" class="vsk-color-picker" data-default-color="<?php echo esc_attr( self::DEFAULT_COLOR ); ?>" />
-				<p class="description"><?php esc_html_e( 'Background colour of the label badge.', 'vsk-news-core' ); ?></p>
+				<input type="text" id="advercio-label-color" name="advercio_label_color" value="<?php echo esc_attr( $color ); ?>" class="advercio-color-picker" data-default-color="<?php echo esc_attr( self::DEFAULT_COLOR ); ?>" />
+				<p class="description"><?php esc_html_e( 'Background colour of the label badge.', 'advercio-news-core' ); ?></p>
 			</td>
 		</tr>
 		<?php
@@ -205,16 +205,16 @@ class News_Labels {
 	 * @return void
 	 */
 	public function save_color( $term_id ) {
-		if ( ! isset( $_POST['vsk_label_color_nonce'], $_POST['vsk_label_color'] ) ) {
+		if ( ! isset( $_POST['advercio_label_color_nonce'], $_POST['advercio_label_color'] ) ) {
 			return;
 		}
-		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['vsk_label_color_nonce'] ) ), 'vsk_label_color' ) ) {
+		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['advercio_label_color_nonce'] ) ), 'advercio_label_color' ) ) {
 			return;
 		}
 		if ( ! current_user_can( Plugin::editor_capability() ) ) {
 			return;
 		}
-		update_term_meta( (int) $term_id, self::COLOR_META, self::sanitize_color( sanitize_text_field( wp_unslash( $_POST['vsk_label_color'] ) ) ) );
+		update_term_meta( (int) $term_id, self::COLOR_META, self::sanitize_color( sanitize_text_field( wp_unslash( $_POST['advercio_label_color'] ) ) ) );
 	}
 
 	/**
@@ -228,7 +228,7 @@ class News_Labels {
 		foreach ( $columns as $key => $label ) {
 			$new[ $key ] = $label;
 			if ( 'name' === $key ) {
-				$new['vsk_color'] = __( 'Preview', 'vsk-news-core' );
+				$new['advercio_color'] = __( 'Preview', 'advercio-news-core' );
 			}
 		}
 		return $new;
@@ -243,7 +243,7 @@ class News_Labels {
 	 * @return string
 	 */
 	public function term_column_content( $content, $column, $term_id ) {
-		if ( 'vsk_color' !== $column ) {
+		if ( 'advercio_color' !== $column ) {
 			return $content;
 		}
 		$term = get_term( (int) $term_id, self::TAXONOMY );
@@ -251,7 +251,7 @@ class News_Labels {
 			return $content;
 		}
 		return sprintf(
-			'<span class="vsk-label" style="--vsk-label-color:%1$s">%2$s</span>',
+			'<span class="advercio-label" style="--advercio-label-color:%1$s">%2$s</span>',
 			esc_attr( self::color( $term->term_id ) ),
 			esc_html( $term->name )
 		);
@@ -271,7 +271,7 @@ class News_Labels {
 		foreach ( $columns as $key => $label ) {
 			$new[ $key ] = $label;
 			if ( 'title' === $key ) {
-				$new['vsk_label'] = __( 'Label', 'vsk-news-core' );
+				$new['advercio_label'] = __( 'Label', 'advercio-news-core' );
 			}
 		}
 		return $new;
@@ -285,7 +285,7 @@ class News_Labels {
 	 * @return void
 	 */
 	public function post_column_content( $column, $post_id ) {
-		if ( 'vsk_label' !== $column ) {
+		if ( 'advercio_label' !== $column ) {
 			return;
 		}
 		$html = self::badge_html( $post_id );
@@ -311,7 +311,7 @@ class News_Labels {
 				'name'            => self::TAXONOMY,
 				'value_field'     => 'slug',
 				'selected'        => $selected,
-				'show_option_all' => __( 'All labels', 'vsk-news-core' ),
+				'show_option_all' => __( 'All labels', 'advercio-news-core' ),
 				'hide_empty'      => false,
 				'hide_if_empty'   => true,
 			)

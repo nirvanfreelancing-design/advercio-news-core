@@ -2,15 +2,15 @@
 /**
  * Gutenberg blocks (dynamic, server-side rendered).
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  */
 
-namespace VSK\NewsCore;
+namespace Advercio\NewsCore;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Registers the five VSK blocks from blocks/<name>/block.json.
+ * Registers the five Advercio blocks from blocks/<name>/block.json.
  * The editor script is plain ES5 using wp.* globals: no build step is required.
  */
 class Blocks {
@@ -51,15 +51,15 @@ class Blocks {
 		}
 
 		wp_register_script(
-			'vsk-news-core-blocks',
-			VSK_NEWS_CORE_URL . 'blocks/editor.js',
+			'advercio-news-core-blocks',
+			ADVERCIO_NEWS_CORE_URL . 'blocks/editor.js',
 			array( 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-server-side-render', 'wp-i18n', 'wp-data', 'wp-core-data' ),
-			VSK_NEWS_CORE_VERSION,
+			ADVERCIO_NEWS_CORE_VERSION,
 			true
 		);
 		wp_localize_script(
-			'vsk-news-core-blocks',
-			'vskNewsCoreBlocks',
+			'advercio-news-core-blocks',
+			'advercioNewsCoreBlocks',
 			array(
 				'breakingDefaults' => array(
 					'mode'  => Settings::get( 'breaking', 'mode', 'scroll' ),
@@ -68,16 +68,16 @@ class Blocks {
 			)
 		);
 		if ( function_exists( 'wp_set_script_translations' ) ) {
-			wp_set_script_translations( 'vsk-news-core-blocks', 'vsk-news-core', VSK_NEWS_CORE_PATH . 'languages' );
+			wp_set_script_translations( 'advercio-news-core-blocks', 'advercio-news-core', ADVERCIO_NEWS_CORE_PATH . 'languages' );
 		}
-		if ( ! wp_style_is( 'vsk-news-core', 'registered' ) ) {
-			wp_register_style( 'vsk-news-core', VSK_NEWS_CORE_URL . 'assets/css/frontend.css', array(), VSK_NEWS_CORE_VERSION );
+		if ( ! wp_style_is( 'advercio-news-core', 'registered' ) ) {
+			wp_register_style( 'advercio-news-core', ADVERCIO_NEWS_CORE_URL . 'assets/css/frontend.css', array(), ADVERCIO_NEWS_CORE_VERSION );
 		}
-		wp_register_style( 'vsk-news-core-blocks-editor', VSK_NEWS_CORE_URL . 'blocks/editor.css', array( 'vsk-news-core' ), VSK_NEWS_CORE_VERSION );
+		wp_register_style( 'advercio-news-core-blocks-editor', ADVERCIO_NEWS_CORE_URL . 'blocks/editor.css', array( 'advercio-news-core' ), ADVERCIO_NEWS_CORE_VERSION );
 
 		foreach ( self::blocks() as $dir => $callback ) {
 			register_block_type(
-				VSK_NEWS_CORE_PATH . 'blocks/' . $dir,
+				ADVERCIO_NEWS_CORE_PATH . 'blocks/' . $dir,
 				array(
 					'render_callback' => static function ( $attributes ) use ( $callback ) {
 						return call_user_func( $callback, is_array( $attributes ) ? $attributes : array() );
@@ -88,7 +88,7 @@ class Blocks {
 	}
 
 	/**
-	 * Add a "VSK News" block category.
+	 * Add a "Advercio News" block category.
 	 *
 	 * @param array<int, array<string, string>> $categories Categories.
 	 * @return array<int, array<string, string>>
@@ -97,8 +97,8 @@ class Blocks {
 		array_unshift(
 			$categories,
 			array(
-				'slug'  => 'vsk-news',
-				'title' => __( 'VSK News', 'vsk-news-core' ),
+				'slug'  => 'advercio-news',
+				'title' => __( 'Advercio News', 'advercio-news-core' ),
 				'icon'  => null,
 			)
 		);

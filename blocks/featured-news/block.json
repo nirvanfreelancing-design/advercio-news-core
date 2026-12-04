@@ -1,17 +1,17 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "vsk-news-core/featured-news",
+	"name": "advercio-news-core/featured-news",
 	"version": "1.0.0",
-	"title": "VSK Featured News",
-	"category": "vsk-news",
+	"title": "Advercio Featured News",
+	"category": "advercio-news",
 	"icon": "star-filled",
-	"description": "Articles selected in VSK News → Featured News.",
+	"description": "Articles selected in Advercio News → Featured News.",
 	"keywords": [
 		"featured",
 		"news"
 	],
-	"textdomain": "vsk-news-core",
+	"textdomain": "advercio-news-core",
 	"attributes": {
 		"count": {
 			"type": "number",
@@ -74,6 +74,6 @@
 			"padding": true
 		}
 	},
-	"editorScript": "vsk-news-core-blocks",
-	"editorStyle": "vsk-news-core-blocks-editor"
+	"editorScript": "advercio-news-core-blocks",
+	"editorStyle": "advercio-news-core-blocks-editor"
 }

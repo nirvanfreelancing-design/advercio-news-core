@@ -2,13 +2,13 @@
 /**
  * Class autoloader.
  *
- * Maps classes in the VSK\NewsCore namespace to WordPress-style file names:
- * VSK\NewsCore\Breaking_News => includes/class-breaking-news.php
+ * Maps classes in the Advercio\NewsCore namespace to WordPress-style file names:
+ * Advercio\NewsCore\Breaking_News => includes/class-breaking-news.php
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  */
 
-namespace VSK\NewsCore;
+namespace Advercio\NewsCore;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -20,7 +20,7 @@ final class Autoloader {
 	/**
 	 * Namespace prefix handled by this autoloader.
 	 */
-	const PREFIX = 'VSK\\NewsCore\\';
+	const PREFIX = 'Advercio\\NewsCore\\';
 
 	/**
 	 * Register the autoloader.

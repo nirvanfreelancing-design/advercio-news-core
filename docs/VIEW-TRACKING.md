@@ -3,7 +3,7 @@
 ## Flow
 
 1. On a single published article, `assets/js/views.js` is loaded, except for previews, for users who can edit the article, and when tracking is disabled.
-2. Once the page is visible, the script sends `POST /wp-json/vsk-news-core/v1/views/{id}`. It skips the request if this browser already counted this article within the dedupe window (stored in `localStorage`).
+2. Once the page is visible, the script sends `POST /wp-json/advercio-news-core/v1/views/{id}`. It skips the request if this browser already counted this article within the dedupe window (stored in `localStorage`).
 3. The server (`Trending_News::track()`):
    - rejects anything that is not a published, non-password-protected `post` (HTTP 404);
    - excludes bots by user agent, and users who can edit the article;
@@ -20,7 +20,7 @@ Because counting happens in the browser, it keeps working behind page caches (WP
 - Raw IP addresses and user agents are never written to the database.
 - The fingerprint changes every day and cannot be reversed without the site secret.
 - Dedupe and rate-limit keys expire automatically.
-- The browser stores only `vsk_v_{postId}` → timestamp in `localStorage`, no personal data.
+- The browser stores only `advercio_v_{postId}` → timestamp in `localStorage`, no personal data.
 
 The site's privacy policy should still mention anonymous view counting.
 
@@ -34,10 +34,10 @@ The site's privacy policy should still mention anonymous view counting.
 
 - **These are counts of page views, not unique visitors.** One person on two devices or browsers counts twice. Several people behind one NAT or office IP with the same browser version can be de-duplicated into one view within the window.
 - **Visitors with JavaScript disabled or blocked**, and requests from link-preview bots, are not counted.
-- **Bot detection is by user agent** and is best-effort. Headless browsers are excluded on purpose. Customise with the `vsk_news_core_bot_pattern` filter.
-- **Behind a reverse proxy or CDN**, `REMOTE_ADDR` is the proxy's IP, so all visitors share one IP. The user agent still separates them, but dedupe becomes coarser and the rate limit is shared. Fix this with the `vsk_news_core_client_ip` filter, only for a trusted proxy header:
+- **Bot detection is by user agent** and is best-effort. Headless browsers are excluded on purpose. Customise with the `advercio_news_core_bot_pattern` filter.
+- **Behind a reverse proxy or CDN**, `REMOTE_ADDR` is the proxy's IP, so all visitors share one IP. The user agent still separates them, but dedupe becomes coarser and the rate limit is shared. Fix this with the `advercio_news_core_client_ip` filter, only for a trusted proxy header:
   ```php
-  add_filter( 'vsk_news_core_client_ip', function ( $ip ) {
+  add_filter( 'advercio_news_core_client_ip', function ( $ip ) {
       // Only if the site is really behind Cloudflare.
       return isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) : $ip;
   } );

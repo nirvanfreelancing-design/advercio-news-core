@@ -1,4 +1,4 @@
-# Contributing to VSK News Core
+# Contributing to Advercio News Core
 
 ## Branches
 
@@ -25,17 +25,17 @@ On Windows, run the commands from Git Bash. `bin/build-zip.sh` needs bash, `tar`
 
 - WordPress Coding Standards (`composer phpcs` must pass; fix with `composer phpcbf`).
 - PHP 7.4 compatible syntax: no union types, no `match`, no named arguments, no enums.
-- Namespace `VSK\NewsCore`; class `Foo_Bar` lives in `includes/class-foo-bar.php`.
-- Global functions, hooks and options are prefixed `vsk_news_core_`; meta keys use `_vsk_`.
+- Namespace `Advercio\NewsCore`; class `Foo_Bar` lives in `includes/class-foo-bar.php`.
+- Global functions, hooks and options are prefixed `advercio_news_core_`; meta keys use `_advercio_`.
 - **Security**: check capabilities, verify nonces (`check_admin_referer` / REST `permission_callback`), sanitize input on the way in, escape output on the way out, and use `$wpdb->prepare()` for every query that takes a value.
-- **Text**: every user-facing string goes through `__()` / `esc_html__()` with the `vsk-news-core` text domain.
+- **Text**: every user-facing string goes through `__()` / `esc_html__()` with the `advercio-news-core` text domain.
 - Prefer WordPress APIs over new dependencies. Discuss any new Composer runtime dependency before adding it.
 
 ## Database changes
 
 1. Add a migration method to `Installer::migrations()` keyed by the new schema version.
 2. Make it idempotent and **non-destructive**: never drop or truncate editorial or view data.
-3. Bump `VSK_NEWS_CORE_DB_VERSION` in `vsk-news-core.php`.
+3. Bump `ADVERCIO_NEWS_CORE_DB_VERSION` in `advercio-news-core.php`.
 4. Add a unit test, and run `tests/integration/lifecycle.php` on a throwaway site.
 
 ## Tests

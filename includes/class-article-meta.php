@@ -3,10 +3,10 @@
  * Article metadata: subtitle, reporter, editor, image caption/credit,
  * reading time, editorial priority, featured/breaking status, label, update note.
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  */
 
-namespace VSK\NewsCore;
+namespace Advercio\NewsCore;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,8 +19,8 @@ class Article_Meta {
 	/**
 	 * Nonce action / field.
 	 */
-	const NONCE_ACTION = 'vsk_article_meta_save';
-	const NONCE_FIELD  = 'vsk_article_meta_nonce';
+	const NONCE_ACTION = 'advercio_article_meta_save';
+	const NONCE_FIELD  = 'advercio_article_meta_nonce';
 
 	/**
 	 * Editorial priority choices: value => label key.
@@ -34,33 +34,33 @@ class Article_Meta {
 	 */
 	public static function text_fields() {
 		return array(
-			'_vsk_subtitle'      => array(
-				'label'     => __( 'Subtitle', 'vsk-news-core' ),
+			'_advercio_subtitle'      => array(
+				'label'     => __( 'Subtitle', 'advercio-news-core' ),
 				'max'       => 300,
 				'multiline' => true,
 			),
-			'_vsk_reporter'      => array(
-				'label'     => __( 'Reporter name', 'vsk-news-core' ),
+			'_advercio_reporter'      => array(
+				'label'     => __( 'Reporter name', 'advercio-news-core' ),
 				'max'       => 120,
 				'multiline' => false,
 			),
-			'_vsk_editor'        => array(
-				'label'     => __( 'Editor name', 'vsk-news-core' ),
+			'_advercio_editor'        => array(
+				'label'     => __( 'Editor name', 'advercio-news-core' ),
 				'max'       => 120,
 				'multiline' => false,
 			),
-			'_vsk_image_caption' => array(
-				'label'     => __( 'Featured image caption', 'vsk-news-core' ),
+			'_advercio_image_caption' => array(
+				'label'     => __( 'Featured image caption', 'advercio-news-core' ),
 				'max'       => 300,
 				'multiline' => false,
 			),
-			'_vsk_image_credit'  => array(
-				'label'     => __( 'Featured image credit', 'vsk-news-core' ),
+			'_advercio_image_credit'  => array(
+				'label'     => __( 'Featured image credit', 'advercio-news-core' ),
 				'max'       => 120,
 				'multiline' => false,
 			),
-			'_vsk_update_note'   => array(
-				'label'     => __( 'Article update note', 'vsk-news-core' ),
+			'_advercio_update_note'   => array(
+				'label'     => __( 'Article update note', 'advercio-news-core' ),
 				'max'       => 500,
 				'multiline' => true,
 			),
@@ -74,10 +74,10 @@ class Article_Meta {
 	 */
 	public static function priority_labels() {
 		return array(
-			0 => __( 'Normal', 'vsk-news-core' ),
-			1 => __( 'High', 'vsk-news-core' ),
-			2 => __( 'Very high', 'vsk-news-core' ),
-			3 => __( 'Top story', 'vsk-news-core' ),
+			0 => __( 'Normal', 'advercio-news-core' ),
+			1 => __( 'High', 'advercio-news-core' ),
+			2 => __( 'Very high', 'advercio-news-core' ),
+			3 => __( 'Top story', 'advercio-news-core' ),
 		);
 	}
 
@@ -122,7 +122,7 @@ class Article_Meta {
 
 		register_post_meta(
 			'post',
-			'_vsk_reading_time',
+			'_advercio_reading_time',
 			array(
 				'type'              => 'integer',
 				'single'            => true,
@@ -137,7 +137,7 @@ class Article_Meta {
 
 		register_post_meta(
 			'post',
-			'_vsk_priority',
+			'_advercio_priority',
 			array(
 				'type'              => 'integer',
 				'single'            => true,
@@ -150,7 +150,7 @@ class Article_Meta {
 
 		register_post_meta(
 			'post',
-			'_vsk_breaking',
+			'_advercio_breaking',
 			array(
 				'type'              => 'boolean',
 				'single'            => true,
@@ -218,7 +218,7 @@ class Article_Meta {
 	 * @return int
 	 */
 	public static function reading_time( $post_id ) {
-		$stored = (int) get_post_meta( (int) $post_id, '_vsk_reading_time', true );
+		$stored = (int) get_post_meta( (int) $post_id, '_advercio_reading_time', true );
 		if ( $stored > 0 ) {
 			return $stored;
 		}
@@ -233,8 +233,8 @@ class Article_Meta {
 	 */
 	public function add_meta_box() {
 		add_meta_box(
-			'vsk-article-meta',
-			__( 'VSK Article Details', 'vsk-news-core' ),
+			'advercio-article-meta',
+			__( 'Advercio Article Details', 'advercio-news-core' ),
 			array( $this, 'render_meta_box' ),
 			'post',
 			'normal',
@@ -253,10 +253,10 @@ class Article_Meta {
 		foreach ( array_keys( self::text_fields() ) as $key ) {
 			$values[ $key ] = (string) get_post_meta( $post->ID, $key, true );
 		}
-		$reading_time = (int) get_post_meta( $post->ID, '_vsk_reading_time', true );
-		$priority     = self::sanitize_priority( get_post_meta( $post->ID, '_vsk_priority', true ) );
+		$reading_time = (int) get_post_meta( $post->ID, '_advercio_reading_time', true );
+		$priority     = self::sanitize_priority( get_post_meta( $post->ID, '_advercio_priority', true ) );
 		$featured     = Featured_News::status( $post->ID );
-		$breaking     = (bool) get_post_meta( $post->ID, '_vsk_breaking', true );
+		$breaking     = (bool) get_post_meta( $post->ID, '_advercio_breaking', true );
 		$label        = News_Labels::get_post_label( $post->ID );
 		$labels       = get_terms(
 			array(
@@ -267,7 +267,7 @@ class Article_Meta {
 		$fields       = self::text_fields();
 		$can_manage   = current_user_can( Plugin::editor_capability() );
 
-		include VSK_NEWS_CORE_PATH . 'admin/views/meta-box.php';
+		include ADVERCIO_NEWS_CORE_PATH . 'admin/views/meta-box.php';
 	}
 
 	/**
@@ -308,23 +308,23 @@ class Article_Meta {
 		}
 
 		// Reading time: manual value, or auto-calculated when empty.
-		$reading = isset( $_POST['vsk_reading_time'] ) ? absint( $_POST['vsk_reading_time'] ) : 0;
+		$reading = isset( $_POST['advercio_reading_time'] ) ? absint( $_POST['advercio_reading_time'] ) : 0;
 		if ( 0 === $reading && Settings::get( 'meta', 'auto_reading_time', true ) ) {
 			$reading = self::calculate_reading_time( $post->post_content, (int) Settings::get( 'meta', 'words_per_minute', 200 ) );
-			update_post_meta( $post_id, '_vsk_reading_time_auto', 1 );
+			update_post_meta( $post_id, '_advercio_reading_time_auto', 1 );
 		} else {
-			delete_post_meta( $post_id, '_vsk_reading_time_auto' );
+			delete_post_meta( $post_id, '_advercio_reading_time_auto' );
 		}
-		update_post_meta( $post_id, '_vsk_reading_time', min( 600, $reading ) );
+		update_post_meta( $post_id, '_advercio_reading_time', min( 600, $reading ) );
 
 		// Editorial priority.
-		$priority = isset( $_POST['vsk_priority'] ) ? self::sanitize_priority( sanitize_text_field( wp_unslash( $_POST['vsk_priority'] ) ) ) : 0;
-		update_post_meta( $post_id, '_vsk_priority', $priority );
+		$priority = isset( $_POST['advercio_priority'] ) ? self::sanitize_priority( sanitize_text_field( wp_unslash( $_POST['advercio_priority'] ) ) ) : 0;
+		update_post_meta( $post_id, '_advercio_priority', $priority );
 
 		// Editorial label (single term, must exist).
 		$taxonomy = get_taxonomy( News_Labels::TAXONOMY );
-		if ( isset( $_POST['vsk_label'] ) && $taxonomy && current_user_can( $taxonomy->cap->assign_terms ) ) {
-			$term_id = absint( $_POST['vsk_label'] );
+		if ( isset( $_POST['advercio_label'] ) && $taxonomy && current_user_can( $taxonomy->cap->assign_terms ) ) {
+			$term_id = absint( $_POST['advercio_label'] );
 			if ( $term_id && term_exists( $term_id, News_Labels::TAXONOMY ) ) {
 				wp_set_object_terms( $post_id, array( $term_id ), News_Labels::TAXONOMY, false );
 			} else {
@@ -334,15 +334,15 @@ class Article_Meta {
 
 		// Featured and breaking status: editors only (these change front-page placement).
 		if ( current_user_can( Plugin::editor_capability() ) ) {
-			$featured = ! empty( $_POST['vsk_featured'] );
+			$featured = ! empty( $_POST['advercio_featured'] );
 			if ( $featured && ! Featured_News::status( $post_id ) ) {
 				Featured_News::add( $post_id );
 			} elseif ( ! $featured && Featured_News::status( $post_id ) ) {
 				Featured_News::remove( $post_id );
 			}
 
-			$breaking = ! empty( $_POST['vsk_breaking'] );
-			update_post_meta( $post_id, '_vsk_breaking', $breaking ? 1 : 0 );
+			$breaking = ! empty( $_POST['advercio_breaking'] );
+			update_post_meta( $post_id, '_advercio_breaking', $breaking ? 1 : 0 );
 			Breaking_News::sync_from_post( $post_id, $breaking );
 		}
 	}

@@ -2,10 +2,10 @@
 /**
  * Main plugin orchestrator.
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  */
 
-namespace VSK\NewsCore;
+namespace Advercio\NewsCore;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -79,11 +79,11 @@ final class Plugin {
 		}
 
 		/**
-		 * Fires after VSK News Core modules are registered.
+		 * Fires after Advercio News Core modules are registered.
 		 *
 		 * @param Plugin $plugin Plugin instance.
 		 */
-		do_action( 'vsk_news_core_loaded', $this );
+		do_action( 'advercio_news_core_loaded', $this );
 	}
 
 	/**
@@ -102,7 +102,7 @@ final class Plugin {
 	 * @return void
 	 */
 	public function load_textdomain() {
-		load_plugin_textdomain( 'vsk-news-core', false, dirname( VSK_NEWS_CORE_BASENAME ) . '/languages' );
+		load_plugin_textdomain( 'advercio-news-core', false, dirname( ADVERCIO_NEWS_CORE_BASENAME ) . '/languages' );
 	}
 
 	/**
@@ -112,11 +112,11 @@ final class Plugin {
 	 */
 	public static function editor_capability() {
 		/**
-		 * Filters the capability needed to manage VSK editorial content.
+		 * Filters the capability needed to manage Advercio editorial content.
 		 *
 		 * @param string $capability Default 'edit_others_posts' (Editors and Administrators).
 		 */
-		return (string) apply_filters( 'vsk_news_core_editor_capability', 'edit_others_posts' );
+		return (string) apply_filters( 'advercio_news_core_editor_capability', 'edit_others_posts' );
 	}
 
 	/**
@@ -126,10 +126,10 @@ final class Plugin {
 	 */
 	public static function admin_capability() {
 		/**
-		 * Filters the capability needed to manage VSK News Core settings.
+		 * Filters the capability needed to manage Advercio News Core settings.
 		 *
 		 * @param string $capability Default 'manage_options'.
 		 */
-		return (string) apply_filters( 'vsk_news_core_admin_capability', 'manage_options' );
+		return (string) apply_filters( 'advercio_news_core_admin_capability', 'manage_options' );
 	}
 }

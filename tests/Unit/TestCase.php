@@ -2,14 +2,14 @@
 /**
  * Base test case with Brain Monkey and common WordPress stubs.
  *
- * @package VSK\NewsCore\Tests
+ * @package Advercio\NewsCore\Tests
  */
 
-namespace VSK\NewsCore\Tests\Unit;
+namespace Advercio\NewsCore\Tests\Unit;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;
-use VSK\NewsCore\Settings;
+use Advercio\NewsCore\Settings;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase as PolyfillTestCase;
 
 /**

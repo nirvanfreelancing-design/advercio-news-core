@@ -2,10 +2,10 @@
 /**
  * Admin menu, assets, notices and maintenance actions.
  *
- * @package VSK\NewsCore
+ * @package Advercio\NewsCore
  */
 
-namespace VSK\NewsCore;
+namespace Advercio\NewsCore;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,7 +17,7 @@ class Admin {
 	/**
 	 * Top-level menu slug (dashboard).
 	 */
-	const MENU = 'vsk-news';
+	const MENU = 'advercio-news';
 
 	/**
 	 * Hook suffixes of plugin screens.
@@ -35,8 +35,8 @@ class Admin {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 		add_filter( 'parent_file', array( $this, 'highlight_labels_menu' ) );
-		add_filter( 'plugin_action_links_' . VSK_NEWS_CORE_BASENAME, array( $this, 'action_links' ) );
-		add_action( 'admin_post_vsk_maintenance', array( $this, 'handle_maintenance' ) );
+		add_filter( 'plugin_action_links_' . ADVERCIO_NEWS_CORE_BASENAME, array( $this, 'action_links' ) );
+		add_action( 'admin_post_advercio_maintenance', array( $this, 'handle_maintenance' ) );
 	}
 
 	/**
@@ -57,24 +57,24 @@ class Admin {
 		}
 
 		$this->hooks[] = add_menu_page(
-			__( 'VSK News', 'vsk-news-core' ),
-			__( 'VSK News', 'vsk-news-core' ),
+			__( 'Advercio News', 'advercio-news-core' ),
+			__( 'Advercio News', 'advercio-news-core' ),
 			'edit_posts',
 			self::MENU,
 			array( $dashboard, 'render_page' ),
 			'dashicons-megaphone',
 			3
 		);
-		$this->hooks[] = add_submenu_page( self::MENU, __( 'Dashboard', 'vsk-news-core' ), __( 'Dashboard', 'vsk-news-core' ), 'edit_posts', self::MENU, array( $dashboard, 'render_page' ) );
-		$this->hooks[] = add_submenu_page( self::MENU, __( 'Breaking News', 'vsk-news-core' ), __( 'Breaking News', 'vsk-news-core' ), $editor, Breaking_News::PAGE, array( $breaking, 'render_page' ) );
-		$this->hooks[] = add_submenu_page( self::MENU, __( 'Featured News', 'vsk-news-core' ), __( 'Featured News', 'vsk-news-core' ), $editor, Featured_News::PAGE, array( $featured, 'render_page' ) );
-		$this->hooks[] = add_submenu_page( self::MENU, __( 'Trending News', 'vsk-news-core' ), __( 'Trending News', 'vsk-news-core' ), 'edit_posts', Trending_News::PAGE, array( $trending, 'render_page' ) );
-		add_submenu_page( self::MENU, __( 'Editorial Labels', 'vsk-news-core' ), __( 'Editorial Labels', 'vsk-news-core' ), $editor, 'edit-tags.php?taxonomy=' . News_Labels::TAXONOMY );
-		$this->hooks[] = add_submenu_page( self::MENU, __( 'Settings', 'vsk-news-core' ), __( 'Settings', 'vsk-news-core' ), $admin, Settings::PAGE, array( $this, 'render_settings' ) );
+		$this->hooks[] = add_submenu_page( self::MENU, __( 'Dashboard', 'advercio-news-core' ), __( 'Dashboard', 'advercio-news-core' ), 'edit_posts', self::MENU, array( $dashboard, 'render_page' ) );
+		$this->hooks[] = add_submenu_page( self::MENU, __( 'Breaking News', 'advercio-news-core' ), __( 'Breaking News', 'advercio-news-core' ), $editor, Breaking_News::PAGE, array( $breaking, 'render_page' ) );
+		$this->hooks[] = add_submenu_page( self::MENU, __( 'Featured News', 'advercio-news-core' ), __( 'Featured News', 'advercio-news-core' ), $editor, Featured_News::PAGE, array( $featured, 'render_page' ) );
+		$this->hooks[] = add_submenu_page( self::MENU, __( 'Trending News', 'advercio-news-core' ), __( 'Trending News', 'advercio-news-core' ), 'edit_posts', Trending_News::PAGE, array( $trending, 'render_page' ) );
+		add_submenu_page( self::MENU, __( 'Editorial Labels', 'advercio-news-core' ), __( 'Editorial Labels', 'advercio-news-core' ), $editor, 'edit-tags.php?taxonomy=' . News_Labels::TAXONOMY );
+		$this->hooks[] = add_submenu_page( self::MENU, __( 'Settings', 'advercio-news-core' ), __( 'Settings', 'advercio-news-core' ), $admin, Settings::PAGE, array( $this, 'render_settings' ) );
 	}
 
 	/**
-	 * Keep the VSK menu open on the labels taxonomy screen.
+	 * Keep the Advercio menu open on the labels taxonomy screen.
 	 *
 	 * @param string $parent_file Parent file.
 	 * @return string
@@ -94,7 +94,7 @@ class Admin {
 	 * @return string[]
 	 */
 	public function action_links( $links ) {
-		array_unshift( $links, sprintf( '<a href="%s">%s</a>', esc_url( admin_url( 'admin.php?page=' . Settings::PAGE ) ), esc_html__( 'Settings', 'vsk-news-core' ) ) );
+		array_unshift( $links, sprintf( '<a href="%s">%s</a>', esc_url( admin_url( 'admin.php?page=' . Settings::PAGE ) ), esc_html__( 'Settings', 'advercio-news-core' ) ) );
 		return $links;
 	}
 
@@ -113,7 +113,7 @@ class Admin {
 			return;
 		}
 
-		wp_enqueue_style( 'vsk-news-core-admin', VSK_NEWS_CORE_URL . 'admin/css/admin.css', array(), VSK_NEWS_CORE_VERSION );
+		wp_enqueue_style( 'advercio-news-core-admin', ADVERCIO_NEWS_CORE_URL . 'admin/css/admin.css', array(), ADVERCIO_NEWS_CORE_VERSION );
 
 		if ( $is_post ) {
 			return; // Meta box only needs styles.
@@ -124,26 +124,26 @@ class Admin {
 			wp_enqueue_style( 'wp-color-picker' );
 			$deps[] = 'wp-color-picker';
 		}
-		wp_enqueue_script( 'vsk-news-core-admin', VSK_NEWS_CORE_URL . 'admin/js/admin.js', $deps, VSK_NEWS_CORE_VERSION, true );
+		wp_enqueue_script( 'advercio-news-core-admin', ADVERCIO_NEWS_CORE_URL . 'admin/js/admin.js', $deps, ADVERCIO_NEWS_CORE_VERSION, true );
 		wp_localize_script(
-			'vsk-news-core-admin',
-			'vskNewsCoreAdmin',
+			'advercio-news-core-admin',
+			'advercioNewsCoreAdmin',
 			array(
 				'restPath' => '/' . Rest_Api::NAMESPACE_V1,
 				'i18n'     => array(
-					'saving'    => __( 'Saving order…', 'vsk-news-core' ),
-					'saved'     => __( 'Order saved.', 'vsk-news-core' ),
-					'error'     => __( 'Could not save. Please reload and try again.', 'vsk-news-core' ),
-					'searching' => __( 'Searching…', 'vsk-news-core' ),
-					'noResults' => __( 'No articles found.', 'vsk-news-core' ),
-					'confirm'   => __( 'Are you sure?', 'vsk-news-core' ),
+					'saving'    => __( 'Saving order…', 'advercio-news-core' ),
+					'saved'     => __( 'Order saved.', 'advercio-news-core' ),
+					'error'     => __( 'Could not save. Please reload and try again.', 'advercio-news-core' ),
+					'searching' => __( 'Searching…', 'advercio-news-core' ),
+					'noResults' => __( 'No articles found.', 'advercio-news-core' ),
+					'confirm'   => __( 'Are you sure?', 'advercio-news-core' ),
 				),
 			)
 		);
 		// Front-end styles for ticker preview in the breaking news manager.
 		if ( false !== strpos( $hook, Breaking_News::PAGE ) ) {
-			wp_enqueue_style( 'vsk-news-core', VSK_NEWS_CORE_URL . 'assets/css/frontend.css', array(), VSK_NEWS_CORE_VERSION );
-			wp_enqueue_script( 'vsk-news-core-ticker', VSK_NEWS_CORE_URL . 'assets/js/ticker.js', array(), VSK_NEWS_CORE_VERSION, true );
+			wp_enqueue_style( 'advercio-news-core', ADVERCIO_NEWS_CORE_URL . 'assets/css/frontend.css', array(), ADVERCIO_NEWS_CORE_VERSION );
+			wp_enqueue_script( 'advercio-news-core-ticker', ADVERCIO_NEWS_CORE_URL . 'assets/js/ticker.js', array(), ADVERCIO_NEWS_CORE_VERSION, true );
 		}
 	}
 
@@ -154,36 +154,36 @@ class Admin {
 	 */
 	public static function notices() {
 		return array(
-			'created'          => array( 'success', __( 'Headline added.', 'vsk-news-core' ) ),
-			'updated'          => array( 'success', __( 'Changes saved.', 'vsk-news-core' ) ),
-			'deleted'          => array( 'success', __( 'Headline deleted.', 'vsk-news-core' ) ),
-			'enabled'          => array( 'success', __( 'Enabled.', 'vsk-news-core' ) ),
-			'disabled'         => array( 'success', __( 'Disabled.', 'vsk-news-core' ) ),
-			'featured_added'   => array( 'success', __( 'Articles added to featured news.', 'vsk-news-core' ) ),
-			'featured_removed' => array( 'success', __( 'Article removed from featured news.', 'vsk-news-core' ) ),
-			'nothing_selected' => array( 'warning', __( 'No articles were selected.', 'vsk-news-core' ) ),
-			'purged'           => array( 'success', __( 'Old view history purged.', 'vsk-news-core' ) ),
-			'caches'           => array( 'success', __( 'Caches cleared.', 'vsk-news-core' ) ),
-			'reset_views'      => array( 'success', __( 'All view statistics were deleted.', 'vsk-news-core' ) ),
-			'repaired'         => array( 'success', __( 'Database tables checked and repaired.', 'vsk-news-core' ) ),
-			'error'            => array( 'error', __( 'Something went wrong. Nothing was changed.', 'vsk-news-core' ) ),
+			'created'          => array( 'success', __( 'Headline added.', 'advercio-news-core' ) ),
+			'updated'          => array( 'success', __( 'Changes saved.', 'advercio-news-core' ) ),
+			'deleted'          => array( 'success', __( 'Headline deleted.', 'advercio-news-core' ) ),
+			'enabled'          => array( 'success', __( 'Enabled.', 'advercio-news-core' ) ),
+			'disabled'         => array( 'success', __( 'Disabled.', 'advercio-news-core' ) ),
+			'featured_added'   => array( 'success', __( 'Articles added to featured news.', 'advercio-news-core' ) ),
+			'featured_removed' => array( 'success', __( 'Article removed from featured news.', 'advercio-news-core' ) ),
+			'nothing_selected' => array( 'warning', __( 'No articles were selected.', 'advercio-news-core' ) ),
+			'purged'           => array( 'success', __( 'Old view history purged.', 'advercio-news-core' ) ),
+			'caches'           => array( 'success', __( 'Caches cleared.', 'advercio-news-core' ) ),
+			'reset_views'      => array( 'success', __( 'All view statistics were deleted.', 'advercio-news-core' ) ),
+			'repaired'         => array( 'success', __( 'Database tables checked and repaired.', 'advercio-news-core' ) ),
+			'error'            => array( 'error', __( 'Something went wrong. Nothing was changed.', 'advercio-news-core' ) ),
 		);
 	}
 
 	/**
-	 * Print the notice requested via ?vsk_notice=code.
+	 * Print the notice requested via ?advercio_notice=code.
 	 *
 	 * @return void
 	 */
 	public static function render_notice() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only, whitelisted.
-		$code    = isset( $_GET['vsk_notice'] ) ? sanitize_key( $_GET['vsk_notice'] ) : '';
+		$code    = isset( $_GET['advercio_notice'] ) ? sanitize_key( $_GET['advercio_notice'] ) : '';
 		$notices = self::notices();
 		if ( ! isset( $notices[ $code ] ) ) {
 			return;
 		}
 		printf(
-			'<div class="notice notice-%1$s is-dismissible vsk-notice"><p>%2$s</p></div>',
+			'<div class="notice notice-%1$s is-dismissible advercio-notice"><p>%2$s</p></div>',
 			esc_attr( $notices[ $code ][0] ),
 			esc_html( $notices[ $code ][1] )
 		);
@@ -196,7 +196,7 @@ class Admin {
 	 */
 	public function render_settings() {
 		if ( ! current_user_can( Plugin::admin_capability() ) ) {
-			wp_die( esc_html__( 'You are not allowed to manage VSK News settings.', 'vsk-news-core' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to manage Advercio News settings.', 'advercio-news-core' ), 403 );
 		}
 		$tabs = Settings::tabs();
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Tab navigation.
@@ -208,7 +208,7 @@ class Admin {
 		$values = Settings::all();
 		$info   = Updater::info();
 		$tables = self::table_status();
-		include VSK_NEWS_CORE_PATH . 'admin/views/settings.php';
+		include ADVERCIO_NEWS_CORE_PATH . 'admin/views/settings.php';
 	}
 
 	/**
@@ -235,9 +235,9 @@ class Admin {
 	 */
 	public function handle_maintenance() {
 		if ( ! current_user_can( Plugin::admin_capability() ) ) {
-			wp_die( esc_html__( 'You are not allowed to run maintenance.', 'vsk-news-core' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to run maintenance.', 'advercio-news-core' ), 403 );
 		}
-		check_admin_referer( 'vsk_maintenance' );
+		check_admin_referer( 'advercio_maintenance' );
 		$task   = isset( $_POST['task'] ) ? sanitize_key( $_POST['task'] ) : '';
 		$notice = 'error';
 
@@ -270,9 +270,9 @@ class Admin {
 		wp_safe_redirect(
 			add_query_arg(
 				array(
-					'page'       => Settings::PAGE,
-					'tab'        => 'maintenance',
-					'vsk_notice' => $notice,
+					'page'            => Settings::PAGE,
+					'tab'             => 'maintenance',
+					'advercio_notice' => $notice,
 				),
 				admin_url( 'admin.php' )
 			)

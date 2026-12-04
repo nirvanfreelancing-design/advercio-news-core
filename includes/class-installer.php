@@ -79,7 +79,7 @@ final class Installer {
 	public static function activate() {
 		self::create_tables();
 		if ( false === get_option( Settings::OPTION ) ) {
-			add_option( Settings::OPTION, Settings::defaults(), '', 'yes' );
+			add_option( Settings::OPTION, Settings::defaults(), '', true );
 		}
 		Cron::schedule();
 		// Labels are seeded by the migration that runs on the next 'init'.

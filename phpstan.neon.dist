@@ -11,6 +11,3 @@ parameters:
 		- tests/phpstan-bootstrap.php
 	scanDirectories:
 		- vendor/yahnis-elsts/plugin-update-checker/Puc
-	ignoreErrors:
-		# Admin view templates are included with local variables in scope.
-		- '#Variable \$[a-z_]+ might not be defined#'

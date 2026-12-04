@@ -29,13 +29,6 @@ class Updater {
 	const SLUG = 'vsk-news-core';
 
 	/**
-	 * Update checker instance.
-	 *
-	 * @var object|null
-	 */
-	private $checker = null;
-
-	/**
 	 * Register hooks.
 	 *
 	 * @return void
@@ -76,12 +69,11 @@ class Updater {
 		if ( ! Settings::get( 'updates', 'enable_updates', true ) || ! self::library_available() ) {
 			return;
 		}
-		$checker       = \YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
+		$checker = \YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
 			self::repository(),
 			VSK_NEWS_CORE_FILE,
 			self::SLUG
 		);
-		$this->checker = $checker;
 
 		// Require the attached release ZIP (it contains vendor/ and the correct root folder);
 		// never fall back to GitHub's auto-generated source archive.

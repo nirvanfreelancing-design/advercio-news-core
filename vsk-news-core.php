@@ -56,4 +56,9 @@ require_once VSK_NEWS_CORE_PATH . 'includes/functions.php';
 register_activation_hook( __FILE__, array( '\VSK\NewsCore\Installer', 'activate' ) );
 register_deactivation_hook( __FILE__, array( '\VSK\NewsCore\Installer', 'deactivate' ) );
 
-add_action( 'plugins_loaded', array( '\VSK\NewsCore\Plugin', 'instance' ) );
+add_action(
+	'plugins_loaded',
+	static function () {
+		\VSK\NewsCore\Plugin::instance();
+	}
+);

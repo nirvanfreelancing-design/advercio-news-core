@@ -1,0 +1,103 @@
+name: Tests
+
+on:
+  push:
+    branches: [main, development, 'feature/**', 'claude/**']
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  structure:
+    name: Project structure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Required files exist
+        run: |
+          set -e
+          for f in vsk-news-core.php uninstall.php readme.txt README.md CHANGELOG.md CONTRIBUTING.md \
+                   composer.json composer.lock phpunit.xml.dist phpcs.xml.dist .distignore \
+                   includes/class-plugin.php includes/class-installer.php includes/class-admin.php \
+                   includes/class-dashboard.php includes/class-breaking-news.php includes/class-featured-news.php \
+                   includes/class-trending-news.php includes/class-article-meta.php includes/class-news-labels.php \
+                   includes/class-settings.php includes/class-rest-api.php includes/class-updater.php \
+                   blocks/editor.js assets/css/frontend.css admin/css/admin.css; do
+            test -f "$f" || { echo "::error::Missing $f"; exit 1; }
+          done
+      - name: Every PHP file is protected against direct access
+        run: |
+          set -e
+          missing=$(grep -L -E "defined\( '(ABSPATH|WP_UNINSTALL_PLUGIN)' \)" $(git ls-files '*.php' | grep -v -E '^tests/|(^|/)index\.php$') || true)
+          if [ -n "$missing" ]; then echo "::error::No ABSPATH guard in: $missing"; exit 1; fi
+      - name: block.json files are valid JSON
+        run: for f in blocks/*/block.json; do python3 -m json.tool "$f" > /dev/null || exit 1; done
+      - name: JavaScript syntax
+        run: for f in $(git ls-files '*.js'); do node --check "$f" || exit 1; done
+
+  lint:
+    name: Lint, PHPCS, PHPStan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+      - run: composer validate --strict
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - name: PHP syntax
+        run: composer lint
+      - name: WordPress Coding Standards + PHP compatibility (7.4+)
+        run: vendor/bin/phpcs
+      - name: PHPStan
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
+  phpunit:
+    name: PHPUnit (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - name: PHP syntax on this PHP version
+        run: find . -path ./vendor -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+      - run: vendor/bin/phpunit
+
+  package:
+    name: Build ZIP (smoke test)
+    runs-on: ubuntu-latest
+    needs: [structure, lint, phpunit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          coverage: none
+          tools: composer:v2
+      - run: bin/build-zip.sh
+      - name: Package loads without dev dependencies
+        run: |
+          php -l build/vsk-news-core/vsk-news-core.php
+          php -r 'require "build/vsk-news-core/vendor/autoload.php"; exit(class_exists("YahnisElsts\\PluginUpdateChecker\\v5\\PucFactory") ? 0 : 1);'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vsk-news-core-zip
+          path: build/vsk-news-core.zip
+          retention-days: 7

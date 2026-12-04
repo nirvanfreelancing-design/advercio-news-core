@@ -1,0 +1,23 @@
+# Files excluded from the production ZIP (see bin/build-zip.sh).
+.git
+.github
+.gitignore
+.gitattributes
+.distignore
+.editorconfig
+.phpunit.result.cache
+build
+dist
+bin
+docs
+tests
+node_modules
+vendor
+composer.json
+composer.lock
+phpcs.xml.dist
+phpstan.neon.dist
+phpunit.xml.dist
+CONTRIBUTING.md
+*.zip
+*.log

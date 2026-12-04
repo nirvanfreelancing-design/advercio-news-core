@@ -1,0 +1,27 @@
+# Dependencies (installed by Composer; production vendor/ is bundled only in release ZIPs)
+/vendor/
+/node_modules/
+
+# Build output
+/build/
+/dist/
+*.zip
+
+# Tooling caches
+.phpunit.result.cache
+.phpcs-cache
+/coverage/
+.phpstan-cache/
+
+# Local / editor / OS files
+.env
+.env.*
+*.log
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+composer-local.json
+composer-local.lock

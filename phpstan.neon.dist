@@ -1,0 +1,16 @@
+includes:
+	- vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+	level: 5
+	paths:
+		- vsk-news-core.php
+		- uninstall.php
+		- includes
+	bootstrapFiles:
+		- tests/phpstan-bootstrap.php
+	scanDirectories:
+		- vendor/yahnis-elsts/plugin-update-checker/Puc
+	ignoreErrors:
+		# Admin view templates are included with local variables in scope.
+		- '#Variable \$[a-z_]+ might not be defined#'

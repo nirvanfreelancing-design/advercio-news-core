@@ -1,0 +1,84 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vsk-news-core/category-news",
+	"version": "1.0.0",
+	"title": "VSK Category News",
+	"category": "vsk-news",
+	"icon": "category",
+	"description": "Articles from a chosen category with a linked heading.",
+	"keywords": [
+		"category",
+		"section",
+		"news"
+	],
+	"textdomain": "vsk-news-core",
+	"attributes": {
+		"count": {
+			"type": "number",
+			"default": 4
+		},
+		"category": {
+			"type": "number",
+			"default": 0
+		},
+		"layout": {
+			"type": "string",
+			"enum": [
+				"grid",
+				"list",
+				"hero"
+			],
+			"default": "grid"
+		},
+		"columns": {
+			"type": "number",
+			"default": 3
+		},
+		"showImage": {
+			"type": "boolean",
+			"default": true
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDate": {
+			"type": "boolean",
+			"default": true
+		},
+		"showLabel": {
+			"type": "boolean",
+			"default": true
+		},
+		"showCategory": {
+			"type": "boolean",
+			"default": false
+		},
+		"imageSize": {
+			"type": "string",
+			"default": "medium_large"
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"offset": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "vsk-news-core-blocks",
+	"editorStyle": "vsk-news-core-blocks-editor"
+}

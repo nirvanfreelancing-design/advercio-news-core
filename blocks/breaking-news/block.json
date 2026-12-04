@@ -1,0 +1,68 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vsk-news-core/breaking-news",
+	"version": "1.0.0",
+	"title": "VSK Breaking News",
+	"category": "vsk-news",
+	"icon": "megaphone",
+	"description": "Scrolling or static breaking news ticker.",
+	"keywords": [
+		"breaking",
+		"ticker",
+		"news"
+	],
+	"textdomain": "vsk-news-core",
+	"attributes": {
+		"mode": {
+			"type": "string",
+			"enum": [
+				"",
+				"scroll",
+				"static"
+			],
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"count": {
+			"type": "number",
+			"default": 0
+		},
+		"speed": {
+			"type": "number",
+			"default": 0
+		},
+		"interval": {
+			"type": "number",
+			"default": 0
+		},
+		"bgColor": {
+			"type": "string",
+			"default": ""
+		},
+		"textColor": {
+			"type": "string",
+			"default": ""
+		},
+		"labelColor": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "vsk-news-core-blocks",
+	"editorStyle": "vsk-news-core-blocks-editor"
+}
